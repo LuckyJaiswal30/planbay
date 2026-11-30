@@ -3,14 +3,14 @@
 import { Chip, Tag } from "@/components/ui/badges";
 import { Button } from "@/components/ui/button";
 import { CommitInput, CommitTextarea, Field, FieldRow, Segmented, TagInput } from "@/components/ui/form";
-import { Meta, Row, SectionLabel } from "@/components/ui/layout";
+import { Meta, MiniList, Row, SectionLabel } from "@/components/ui/layout";
 import { Sheet } from "@/components/ui/sheet";
-import { Missing } from "@/features/panels/panels";
+import { Missing, usePanels } from "@/features/panels/panels";
 import { useEditable } from "@/features/panels/use-editable";
 import { useWorkspace } from "@/features/workspace/store";
-import { addDays, dueLabel, formatDate, today } from "@/lib/dates";
+import { addDays, dueLabel, formatDate, formatTime, today } from "@/lib/dates";
 import { byId, newTask, taskKey } from "@/lib/workspace/queries";
-import { PRIORITY, TASK_STATUS, TASK_STATUSES, type Priority, type Task } from "@/lib/workspace/types";
+import { BLOCK_STATUS, PRIORITY, TASK_STATUS, TASK_STATUSES, type Priority, type Task } from "@/lib/workspace/types";
 import { withCode } from "./text";
 import { useMoveTask } from "./use-move-task";
 
@@ -18,6 +18,7 @@ const ESTIMATES = [15, 30, 45, 60, 90, 120, 180, 240, 360, 480];
 
 export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial<Task>; onClose: () => void }) {
   const { ws, update } = useWorkspace();
+  const { open } = usePanels();
   const move = useMoveTask();
   const { value: task, set, isNew, missing } = useEditable("tasks", id, () => newTask(ws, draft));
 
@@ -29,6 +30,7 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
     );
 
   const project = byId(ws.projects, task.project_id);
+  const planned = ws.blocks.filter((b) => b.task_id === task.id).sort((a, b) => a.date.localeCompare(b.date) || a.start_min - b.start_min);
   const title = isNew ? "New task" : task.title;
 
   const create = () => {
@@ -80,9 +82,17 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
             </Button>
           </>
         ) : (
-          <Button icon="trash" variant="danger" onClick={remove}>
-            Delete
-          </Button>
+          <>
+            <Button icon="trash" variant="danger" onClick={remove}>
+              Delete
+            </Button>
+            <Button
+              icon="planner"
+              onClick={() => open({ type: "block", draft: { title: task.title, task_id: task.id, project_id: task.project_id, dur_min: task.estimate_min ?? 60 } })}
+            >
+              Plan time for it
+            </Button>
+          </>
         )
       }
     >
@@ -178,6 +188,21 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
           <CommitTextarea value={task.notes} onCommit={(notes) => set({ notes })} rows={5} placeholder="Context, links, what done looks like" />
         )}
       </Field>
+      {!isNew && (
+        <>
+          <SectionLabel>Planned time</SectionLabel>
+          <MiniList
+            empty="No time planned yet."
+            items={planned.map((b) => ({
+              id: b.id,
+              start: formatDate(b.date, { weekday: "short", day: "numeric", month: "short" }),
+              title: `${formatTime(b.start_min)}–${formatTime(b.start_min + b.dur_min)}`,
+              end: <Tag tone={b.status === "done" ? "solid" : undefined}>{BLOCK_STATUS[b.status]}</Tag>,
+              onClick: () => open({ type: "block", id: b.id }),
+            }))}
+          />
+        </>
+      )}
     </Sheet>
   );
 }

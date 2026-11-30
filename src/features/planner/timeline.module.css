@@ -1,0 +1,370 @@
+.scroll {
+  margin: 0 calc(var(--pad) * -1);
+  padding: 0 var(--pad) 4px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.grid {
+  --label: 108px;
+  --row: 64px;
+  position: relative;
+  width: calc((100% - var(--label)) * var(--zoom) + var(--label));
+  min-width: max(720px, calc(var(--hours) * 56px * var(--zoom) + var(--label)));
+}
+
+.head,
+.row {
+  display: grid;
+  grid-template-columns: var(--label) 1fr;
+}
+
+.head {
+  align-items: end;
+  height: 34px;
+}
+
+.zoom {
+  position: sticky;
+  left: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 5px;
+  background: var(--surface);
+}
+
+.zoom button {
+  display: grid;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.zoom button:hover:not(:disabled) {
+  background: var(--sunken);
+  color: var(--ink);
+}
+
+.zoom button:disabled {
+  opacity: 0.4;
+}
+
+.hours {
+  position: relative;
+  height: 100%;
+}
+
+.hours span {
+  position: absolute;
+  bottom: 9px;
+  translate: -50% 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.hours .nowLabel {
+  bottom: 6px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.row {
+  height: var(--row);
+}
+
+.day {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  display: grid;
+  align-content: center;
+  padding-right: 10px;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  line-height: 1.2;
+}
+
+.day b {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.day small {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.row[data-today] .day b::after {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: var(--ok);
+  vertical-align: middle;
+}
+
+.track {
+  position: relative;
+  border-top: 1px solid var(--line);
+  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
+  background-size: calc(100% / var(--hours)) 100%;
+}
+
+.row:last-child :is(.day, .track) {
+  border-bottom: 1px solid var(--line);
+}
+
+.row[data-today] .track {
+  background-color: color-mix(in srgb, var(--ink) 3%, transparent);
+}
+
+.row[data-target] .track {
+  background-color: color-mix(in srgb, var(--ink) 7%, transparent);
+}
+
+.now {
+  position: absolute;
+  top: -1px;
+  bottom: -1px;
+  z-index: 3;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.links {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.links line {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
+.links path {
+  fill: var(--muted);
+}
+
+.pill {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 12px 0 5px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--ink);
+  color: var(--bg);
+  font-size: 12.5px;
+  line-height: 1.12;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  container-type: inline-size;
+  transition:
+    box-shadow var(--fast),
+    opacity var(--fast),
+    scale var(--fast);
+}
+
+.pill:hover {
+  z-index: 4;
+}
+
+.pill:focus-visible {
+  z-index: 5;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+}
+
+.text {
+  display: grid;
+  min-width: 0;
+}
+
+.text b {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.text small {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+@container (max-width: 120px) {
+  .text small {
+    display: none;
+  }
+}
+
+@container (max-width: 54px) {
+  .icon {
+    display: none;
+  }
+}
+
+.resize {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 12px;
+  cursor: ew-resize;
+}
+
+.resize::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 5px;
+  width: 2px;
+  height: 14px;
+  translate: 0 -50%;
+  border-radius: 2px;
+  background: currentColor;
+  opacity: 0;
+}
+
+.pill:hover .resize::after {
+  opacity: 0.5;
+}
+
+.pill[data-kind="learning"] {
+  background: var(--ink-2);
+}
+
+.pill[data-kind="meeting"] {
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+}
+
+.pill[data-kind="admin"] {
+  background: var(--line-strong);
+  color: var(--ink);
+}
+
+.pill[data-kind="personal"] {
+  background: var(--surface) repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 18%, transparent) 0 1px, transparent 1px 7px);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+  color: var(--ink);
+}
+
+.pill[data-kind="break"] {
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--ink) 14%, transparent) 0 1px, transparent 1px 7px);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--muted);
+}
+
+.pill[data-status="tentative"] {
+  outline: 1.5px dashed color-mix(in srgb, var(--ink) 55%, transparent);
+  outline-offset: -1.5px;
+}
+
+.pill[data-status="done"] {
+  background: color-mix(in srgb, var(--ink) 9%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+}
+
+.pill[data-status="done"] .icon {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.pill[data-status="skipped"] {
+  opacity: 0.28;
+  text-decoration: line-through;
+}
+
+.pill[data-past] {
+  opacity: 0.8;
+}
+
+.pill[data-live] {
+  z-index: 3;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--ink);
+}
+
+.pill[data-dim] {
+  opacity: 0.14;
+}
+
+.pill[data-dragging] {
+  z-index: 6;
+  box-shadow: 0 16px 30px -10px rgb(0 0 0 / 0.5);
+  scale: 1.02;
+  cursor: grabbing;
+  transition: none;
+}
+
+.pill[data-nudged] {
+  animation: nudge 1s var(--ease);
+}
+
+@keyframes nudge {
+  30% {
+    box-shadow: 0 0 0 3px var(--ok);
+  }
+}
+
+.hint {
+  position: fixed;
+  z-index: 70;
+  display: grid;
+  gap: 2px;
+  max-width: 260px;
+  padding: 10px 12px;
+  translate: -50% calc(-100% - 8px);
+  border-radius: var(--radius-md);
+  background: var(--inverse);
+  color: var(--inverse-ink);
+  box-shadow: var(--shadow-pop);
+  font-size: 12.5px;
+  pointer-events: none;
+}
+
+.hint[data-below] {
+  translate: -50% 8px;
+}
+
+.hint small {
+  color: var(--inverse-muted);
+}

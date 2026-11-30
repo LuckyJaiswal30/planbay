@@ -9,7 +9,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { Missing, usePanels } from "@/features/panels/panels";
 import { useEditable } from "@/features/panels/use-editable";
 import { useWorkspace } from "@/features/workspace/store";
-import { dueLabel, formatDate, formatHours } from "@/lib/dates";
+import { dueLabel, formatDate, formatHours, formatTime, today } from "@/lib/dates";
 import { KEY_PATTERN, newProject, projectStats, suggestKey } from "@/lib/workspace/projects";
 import { PROJECT_STATUS, STAGES, TASK_STATUS, type Project, type ProjectStatus } from "@/lib/workspace/types";
 import styles from "./projects.module.css";
@@ -34,6 +34,10 @@ export function ProjectPanel({ id, draft, onClose }: { id?: string; draft?: Part
   const taskPct = stats.total ? Math.round((stats.done / stats.total) * 100) : null;
   const suggested = taskPct === null ? null : Math.round(taskPct / 5) * 5;
   const openTasks = ws.tasks.filter((t) => t.project_id === p.id && t.status !== "done").slice(0, 8);
+  const upcoming = ws.blocks
+    .filter((b) => b.project_id === p.id && b.date >= today() && b.status !== "done")
+    .sort((a, b) => a.date.localeCompare(b.date) || a.start_min - b.start_min)
+    .slice(0, 4);
 
   const setStage = (stage: number) =>
     update(
@@ -251,6 +255,17 @@ export function ProjectPanel({ id, draft, onClose }: { id?: string; draft?: Part
               title: t.title,
               end: <Tag>{TASK_STATUS[t.status]}</Tag>,
               onClick: () => open({ type: "task", id: t.id }),
+            }))}
+          />
+          <SectionLabel>Coming up</SectionLabel>
+          <MiniList
+            empty="Nothing planned. Plan time from any of its tasks."
+            items={upcoming.map((b) => ({
+              id: b.id,
+              start: formatDate(b.date, { weekday: "short", day: "numeric" }),
+              title: b.title,
+              end: formatTime(b.start_min),
+              onClick: () => open({ type: "block", id: b.id }),
             }))}
           />
           {p.due && (

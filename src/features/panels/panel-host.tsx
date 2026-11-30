@@ -1,5 +1,6 @@
 "use client";
 
+import { BlockPanel } from "@/features/planner/block-panel";
 import { ProjectPanel } from "@/features/projects/project-panel";
 import { TaskPanel } from "@/features/tasks/task-panel";
 import { ConfirmPanel, usePanels } from "./panels";
@@ -11,6 +12,8 @@ export function PanelHost() {
   switch (panel.type) {
     case "task":
       return <TaskPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
+    case "block":
+      return <BlockPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
     case "project":
       return <ProjectPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
     case "confirm":

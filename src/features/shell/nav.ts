@@ -5,13 +5,14 @@ export type NavItem = { href: string; label: string; icon: IconName; key: string
 /** Pages in the side rail. `key` is the letter used with G to jump there. */
 export const NAV: NavItem[] = [
   { href: "/", label: "Overview", icon: "overview", key: "o" },
+  { href: "/planner", label: "Planner", icon: "planner", key: "p" },
   { href: "/tasks", label: "Tasks", icon: "tasks", key: "t" },
   { href: "/projects", label: "Projects", icon: "projects", key: "j" },
 ];
 
 export const MORE: NavItem[] = [];
 
-export const MOBILE_TABS = ["/", "/tasks", "/projects"];
+export const MOBILE_TABS = ["/", "/planner", "/tasks", "/projects"];
 
 export const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
 
