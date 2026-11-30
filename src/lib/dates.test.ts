@@ -1,5 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { addDays, daysBetween, dueLabel, formatClock, formatDuration, formatHours, formatTime, parseTime, relativeDay, startOfWeek, timeAgo, weekDays } from "./dates";
+import {
+  addDays,
+  addMonths,
+  daysBetween,
+  dueLabel,
+  formatClock,
+  formatDuration,
+  formatHours,
+  formatTime,
+  monthGrid,
+  parseTime,
+  relativeDay,
+  startOfMonth,
+  startOfWeek,
+  timeAgo,
+  weekDays,
+} from "./dates";
 
 describe("calendar days", () => {
   it("adds days across months and years", () => {
@@ -48,5 +64,19 @@ describe("formatting", () => {
     expect(timeAgo("2026-12-01T11:59:30Z", now)).toBe("just now");
     expect(timeAgo("2026-12-01T11:00:00Z", now)).toBe("1 h ago");
     expect(timeAgo("2026-11-30T12:00:00Z", now)).toBe("yesterday");
+  });
+});
+
+describe("months", () => {
+  it("lays out whole weeks around the month", () => {
+    const grid = monthGrid("2026-12-15", 1);
+    expect(grid[0]).toBe("2026-11-30");
+    expect(grid.at(-1)).toBe("2027-01-03");
+    expect(grid).toHaveLength(35);
+  });
+
+  it("moves between months from any day", () => {
+    expect(addMonths("2026-01-31", 1)).toBe("2026-02-01");
+    expect(startOfMonth("2026-12-15")).toBe("2026-12-01");
   });
 });
