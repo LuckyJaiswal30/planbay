@@ -1,0 +1,107 @@
+.sheet {
+  inset: 0;
+  margin: auto;
+  overflow: visible;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: min(86dvh, 820px);
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  box-shadow: var(--shadow-pop);
+}
+
+.modal .panel {
+  width: min(560px, calc(100vw - 24px));
+}
+
+.wide .panel {
+  width: min(760px, calc(100vw - 24px));
+}
+
+.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+}
+
+.drawer .panel {
+  width: min(480px, 100vw);
+  height: calc(100dvh - 16px);
+  max-height: none;
+  margin: 8px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 8px 22px;
+}
+
+.title {
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.content {
+  display: grid;
+  gap: 14px;
+  flex: 1;
+  padding: 8px 22px 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 14px 22px;
+  border-top: 1px solid var(--line);
+}
+
+.sheet[open] .panel {
+  transition:
+    opacity var(--slow) var(--ease),
+    translate var(--slow) var(--ease),
+    scale var(--slow) var(--ease);
+
+  @starting-style {
+    opacity: 0;
+    scale: 0.97;
+    translate: 0 8px;
+  }
+}
+
+.drawer[open] .panel {
+  @starting-style {
+    scale: 1;
+    translate: 24px 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .modal,
+  .drawer {
+    margin: auto 0 0;
+    width: 100%;
+    height: auto;
+  }
+
+  .modal .panel,
+  .wide .panel,
+  .drawer .panel {
+    width: 100%;
+    height: auto;
+    max-height: 92dvh;
+    margin: 0;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
