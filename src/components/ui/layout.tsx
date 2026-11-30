@@ -59,3 +59,38 @@ export function Meta({ items }: { items: [string, ReactNode][] }) {
 }
 
 export const rowLinkClass = styles.rowLink;
+
+export type MiniItem = { id: string; start: ReactNode; title: ReactNode; end?: ReactNode; onClick: () => void };
+
+/** A compact clickable list, used inside drawers for related tasks, blocks and files. */
+export function MiniList({ items, empty }: { items: MiniItem[]; empty: string }) {
+  if (!items.length) return <p className={styles.note}>{empty}</p>;
+  return (
+    <ul className={styles.mini}>
+      {items.map((item) => (
+        <li key={item.id}>
+          <button type="button" onClick={item.onClick}>
+            <span>{item.start}</span>
+            <b>{item.title}</b>
+            {item.end ?? <i />}
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+export function Tiles({ items }: { items: [string, ReactNode][] }) {
+  return (
+    <div className={styles.tiles}>
+      {items.map(([label, value]) => (
+        <div key={label} className={styles.tile}>
+          <small>{label}</small>
+          <b>{value}</b>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export const Note = ({ children }: { children: ReactNode }) => <p className={styles.note}>{children}</p>;

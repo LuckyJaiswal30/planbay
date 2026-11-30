@@ -5,10 +5,13 @@ import { createContext, use, useEffect, useRef, useState, type ReactNode } from 
 import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/card";
 import { Sheet } from "@/components/ui/sheet";
-import type { Task } from "@/lib/workspace/types";
+import type { Project, Task } from "@/lib/workspace/types";
 
 /** Every dialog and drawer the app can open. Add a case here and in <PanelHost> for a new one. */
-export type Panel = { type: "task"; id?: string; draft?: Partial<Task> } | { type: "confirm"; title: string; body: string; confirm: string; danger?: boolean; run: () => void };
+export type Panel =
+  | { type: "task"; id?: string; draft?: Partial<Task> }
+  | { type: "project"; id?: string; draft?: Partial<Project> }
+  | { type: "confirm"; title: string; body: string; confirm: string; danger?: boolean; run: () => void };
 
 type Panels = { panel: Panel | null; open: (panel: Panel) => void; close: () => void };
 
