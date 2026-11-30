@@ -37,6 +37,20 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },"auth_switches": {
+                  Row: {
+                    "id": number,"signups_open": boolean
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "id"?: number,"signups_open"?: boolean
+                  }
+                  Update: {
+                    "id"?: number,"signups_open"?: boolean
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"blocks": {
                   Row: {
                     "after_id": string | null,"created_at": string,"date": string,"dur_min": number,"id": string,"kind": string,"notes": string,"project_id": string | null,"start_min": number,"status": string,"task_id": string | null,"title": string,"updated_at": string,"user_id": string
@@ -171,6 +185,34 @@ isOneToOne: false
                   Relationships: [
                     
                   ]
+                },"rate_limits": {
+                  Row: {
+                    "bucket": string,"hits": number,"reset_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bucket": string,"hits": number,"reset_at": string
+                  }
+                  Update: {
+                    "bucket"?: string,"hits"?: number,"reset_at"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"security_events": {
+                  Row: {
+                    "created_at": string,"id": string,"ip": string | null,"kind": string,"user_agent": string | null,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"ip"?: string | null,"kind": string,"user_agent"?: string | null,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"ip"?: string | null,"kind"?: string,"user_agent"?: string | null,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"tasks": {
                   Row: {
                     "created_at": string,"done_at": string | null,"due": string | null,"estimate_min": number | null,"id": string,"labels": (string)[],"notes": string,"number": number,"priority": string,"project_id": string | null,"sort": number,"status": string,"title": string,"updated_at": string,"user_id": string
@@ -197,7 +239,12 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "before_user_created":
+{ Args: { "event": Json }; Returns: Json
+                           },
+"hit_rate_limit":
+{ Args: { "p_bucket": string,"p_max": number,"p_window_seconds": number }; Returns: number
+                           }
           }
           Enums: {
             [_ in never]: never
