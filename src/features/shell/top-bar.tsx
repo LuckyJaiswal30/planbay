@@ -37,7 +37,12 @@ function ThemeToggle() {
   const { resolved } = useTheme();
   const next = resolved === "dark" ? "light" : "dark";
   return (
-    <button type="button" className={`${styles.iconButton} ${styles.desktopOnly}`} aria-label={`Switch to ${next} mode`} onClick={(e) => switchTheme(next, centerOf(e.currentTarget))}>
+    <button
+      type="button"
+      className={`${styles.iconButton} ${styles.desktopOnly}`}
+      aria-label={`Switch to ${next} mode`}
+      onClick={(e) => switchTheme(next, centerOf(e.currentTarget))}
+    >
       <Icon name={resolved === "dark" ? "sun" : "moon"} />
     </button>
   );

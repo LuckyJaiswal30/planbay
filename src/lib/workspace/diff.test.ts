@@ -3,7 +3,18 @@ import { diffWorkspace, hasChanges } from "./diff";
 import type { Workspace } from "./types";
 
 const empty = (): Workspace => ({
-  profile: { id: "u", full_name: "", title: "", workspace_name: "Shipdeck", focus_goal_hours: 20, day_start: 480, day_end: 1320, week_start: 1, density: "comfortable", onboarded: true },
+  profile: {
+    id: "u",
+    full_name: "",
+    title: "",
+    workspace_name: "Shipdeck",
+    focus_goal_hours: 20,
+    day_start: 480,
+    day_end: 1320,
+    week_start: 1,
+    density: "comfortable",
+    onboarded: true,
+  },
   projects: [],
   tasks: [],
   blocks: [],

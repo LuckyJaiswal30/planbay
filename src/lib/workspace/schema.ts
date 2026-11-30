@@ -8,7 +8,11 @@ const stamp = z.string().min(10).max(40);
 const tags = z.array(z.string().trim().min(1).max(40)).max(20);
 const text = (max: number) => z.string().max(max);
 const name = (max: number) => z.string().trim().min(1).max(max);
-const httpUrl = (max: number) => z.string().max(max).regex(/^https?:\/\/\S+$/i, "Links must start with http:// or https://.");
+const httpUrl = (max: number) =>
+  z
+    .string()
+    .max(max)
+    .regex(/^https?:\/\/\S+$/i, "Links must start with http:// or https://.");
 const base = { id, created_at: stamp.optional() };
 
 /** What the server accepts for each collection. It mirrors the database checks so bad rows fail with a readable message. */
@@ -83,7 +87,11 @@ export const schemas = {
     ...base,
     kind: text(40),
     text: z.string().min(1).max(500),
-    href: z.string().max(500).regex(/^\/([^/\\]|$)/).nullable(),
+    href: z
+      .string()
+      .max(500)
+      .regex(/^\/([^/\\]|$)/)
+      .nullable(),
     read: z.boolean(),
   }),
 } satisfies Record<Collection, z.ZodType>;

@@ -27,7 +27,14 @@ type Store = {
 
 const WorkspaceContext = createContext<Store | null>(null);
 
-const activityRow = (log: Log): Activity => ({ id: crypto.randomUUID(), kind: log.kind, text: log.text, href: log.href ?? null, read: false, created_at: new Date().toISOString() });
+const activityRow = (log: Log): Activity => ({
+  id: crypto.randomUUID(),
+  kind: log.kind,
+  text: log.text,
+  href: log.href ?? null,
+  read: false,
+  created_at: new Date().toISOString(),
+});
 
 export function WorkspaceProvider({ initial, account, range: initialRange, children }: { initial: Workspace; account: Account; range: DateRange; children: ReactNode }) {
   const [ws, setWs] = useState(initial);

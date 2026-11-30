@@ -15,7 +15,7 @@ export async function hitLimits(limits: Limit[]) {
       const { data, error } = await admin.rpc("hit_rate_limit", { p_bucket: bucket, p_max: max, p_window_seconds: windowSeconds });
       if (error) throw new Error(`Rate limiting is unavailable: ${error.message}`);
       return data;
-    })
+    }),
   );
   return Math.max(0, ...waits);
 }
