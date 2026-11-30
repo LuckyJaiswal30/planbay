@@ -8,6 +8,16 @@ import { Tag } from "./badges";
 import styles from "./form.module.css";
 
 export const controlClass = styles.control;
+export const pillSelectClass = styles.pill;
+
+export function SearchField({ value, onChange, label, placeholder }: { value: string; onChange: (value: string) => void; label: string; placeholder?: string }) {
+  return (
+    <label className={styles.search}>
+      <Icon name="search" size={16} />
+      <input type="search" value={value} onChange={(e) => onChange(e.target.value)} placeholder={placeholder} aria-label={label} />
+    </label>
+  );
+}
 
 export function Field({ label, hint, className, children }: { label: string; hint?: ReactNode; className?: string; children: ReactNode }) {
   return (

@@ -2,6 +2,8 @@
 
 import { use, useEffect, useState, ViewTransition, type ReactNode } from "react";
 import { browser } from "react-dom";
+import { PanelHost } from "@/features/panels/panel-host";
+import { PanelsProvider } from "@/features/panels/panels";
 import { useWorkspace } from "@/features/workspace/store";
 import { MenuSheet, TabBar } from "./mobile";
 import { Rail } from "./rail";
@@ -24,21 +26,24 @@ export function Shell({ children }: { children: ReactNode }) {
   }, [ws.profile.density]);
 
   return (
-    <div className={styles.root}>
-      <a className={styles.skip} href="#main">
-        Skip to content
-      </a>
-      <Rail />
-      <TopBar onMenu={() => setMenu(true)} />
-      <main id="main" className={styles.main} tabIndex={-1}>
-        <ViewTransition default="none" enter="page" exit="page">
-          {children}
-        </ViewTransition>
-      </main>
-      <TabBar onMore={() => setMenu(true)} />
-      {menu && <MenuSheet onClose={() => setMenu(false)} />}
-      <Toasts />
-    </div>
+    <PanelsProvider>
+      <div className={styles.root}>
+        <a className={styles.skip} href="#main">
+          Skip to content
+        </a>
+        <Rail />
+        <TopBar onMenu={() => setMenu(true)} />
+        <main id="main" className={styles.main} tabIndex={-1}>
+          <ViewTransition default="none" enter="page" exit="page">
+            {children}
+          </ViewTransition>
+        </main>
+        <TabBar onMore={() => setMenu(true)} />
+        {menu && <MenuSheet onClose={() => setMenu(false)} />}
+        <PanelHost />
+        <Toasts />
+      </div>
+    </PanelsProvider>
   );
 }
 
