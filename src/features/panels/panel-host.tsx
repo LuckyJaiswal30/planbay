@@ -1,0 +1,16 @@
+"use client";
+
+import { TaskPanel } from "@/features/tasks/task-panel";
+import { ConfirmPanel, usePanels } from "./panels";
+
+export function PanelHost() {
+  const { panel, close } = usePanels();
+  if (!panel) return null;
+  const key = "id" in panel && panel.id ? panel.id : `new-${panel.type}`;
+  switch (panel.type) {
+    case "task":
+      return <TaskPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
+    case "confirm":
+      return <ConfirmPanel panel={panel} onClose={close} />;
+  }
+}

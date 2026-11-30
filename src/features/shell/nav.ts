@@ -3,11 +3,14 @@ import type { IconName } from "@/components/ui/icon";
 export type NavItem = { href: string; label: string; icon: IconName; key: string };
 
 /** Pages in the side rail. `key` is the letter used with G to jump there. */
-export const NAV: NavItem[] = [{ href: "/", label: "Overview", icon: "overview", key: "o" }];
+export const NAV: NavItem[] = [
+  { href: "/", label: "Overview", icon: "overview", key: "o" },
+  { href: "/tasks", label: "Tasks", icon: "tasks", key: "t" },
+];
 
 export const MORE: NavItem[] = [];
 
-export const MOBILE_TABS = ["/"];
+export const MOBILE_TABS = ["/", "/tasks"];
 
 export const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
 
