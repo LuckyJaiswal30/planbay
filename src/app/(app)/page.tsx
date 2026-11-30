@@ -1,12 +1,8 @@
-"use client";
+import type { Metadata } from "next";
+import { OverviewView } from "@/features/overview/overview-view";
 
-import { PageHeader } from "@/components/ui/card";
-import { useWorkspace } from "@/features/workspace/store";
-import { greeting } from "@/lib/dates";
-import { firstName } from "@/lib/names";
+export const metadata: Metadata = { title: "Overview" };
 
 export default function OverviewPage() {
-  const { ws } = useWorkspace();
-  const name = firstName(ws.profile.full_name);
-  return <PageHeader title={name ? `${greeting()}, ${name}` : greeting()} sub="Your week at a glance." />;
+  return <OverviewView />;
 }

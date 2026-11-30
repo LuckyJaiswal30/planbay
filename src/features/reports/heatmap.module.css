@@ -1,0 +1,82 @@
+.heat {
+  display: grid;
+  gap: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: auto repeat(var(--weeks), minmax(10px, 1fr));
+  gap: 3px;
+  overflow-x: auto;
+}
+
+.days,
+.week {
+  display: grid;
+  grid-template-rows: 16px repeat(7, minmax(10px, 1fr));
+  gap: 3px;
+}
+
+.days span {
+  padding-right: 6px;
+  color: var(--muted);
+  font-size: 10.5px;
+  line-height: 1;
+}
+
+.month {
+  color: var(--muted);
+  font-size: 10.5px;
+  white-space: nowrap;
+}
+
+.cell {
+  aspect-ratio: 1;
+  min-width: 10px;
+  border-radius: 3px;
+  background: var(--sunken);
+}
+
+.cell[data-level="-1"] {
+  background: transparent;
+}
+
+.cell[data-level="1"] {
+  background: color-mix(in srgb, var(--ink) 22%, var(--sunken));
+}
+
+.cell[data-level="2"] {
+  background: color-mix(in srgb, var(--ink) 45%, var(--sunken));
+}
+
+.cell[data-level="3"] {
+  background: color-mix(in srgb, var(--ink) 70%, var(--sunken));
+}
+
+.cell[data-level="4"] {
+  background: var(--ink);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.foot b {
+  color: var(--ink);
+}
+
+.legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.legend .cell {
+  width: 10px;
+}
