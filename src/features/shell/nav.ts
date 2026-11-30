@@ -6,6 +6,7 @@ export type NavItem = { href: string; label: string; icon: IconName; key: string
 export const NAV: NavItem[] = [
   { href: "/", label: "Overview", icon: "overview", key: "o" },
   { href: "/planner", label: "Planner", icon: "planner", key: "p" },
+  { href: "/calendar", label: "Calendar", icon: "calendar", key: "c" },
   { href: "/tasks", label: "Tasks", icon: "tasks", key: "t" },
   { href: "/projects", label: "Projects", icon: "projects", key: "j" },
 ];

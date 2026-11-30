@@ -102,3 +102,21 @@ export function greeting(hour = new Date().getHours()) {
   if (hour < 18) return "Good afternoon";
   return "Good evening";
 }
+
+/** The first day of the month that `date` falls in. */
+export const startOfMonth = (date: IsoDate) => `${date.slice(0, 8)}01`;
+
+export const addMonths = (date: IsoDate, months: number) => {
+  const d = fromIso(startOfMonth(date));
+  d.setMonth(d.getMonth() + months);
+  return toIso(d);
+};
+
+/** Every day shown on a month calendar: whole weeks from the week the month starts in to the week it ends in. */
+export function monthGrid(date: IsoDate, startsOn = 1) {
+  const first = startOfMonth(date);
+  const last = addDays(addMonths(first, 1), -1);
+  const start = startOfWeek(first, startsOn);
+  const weeks = Math.ceil((daysBetween(start, last) + 1) / 7);
+  return Array.from({ length: weeks * 7 }, (_, i) => addDays(start, i));
+}
