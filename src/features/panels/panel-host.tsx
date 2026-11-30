@@ -2,6 +2,7 @@
 
 import { EventPanel } from "@/features/calendar/event-panel";
 import { LinkPanel } from "@/features/library/link-panel";
+import { PersonPanel } from "@/features/people/person-panel";
 import { BlockPanel } from "@/features/planner/block-panel";
 import { ProjectPanel } from "@/features/projects/project-panel";
 import { TaskPanel } from "@/features/tasks/task-panel";
@@ -20,6 +21,8 @@ export function PanelHost() {
       return <EventPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
     case "link":
       return <LinkPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
+    case "person":
+      return <PersonPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
     case "project":
       return <ProjectPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
     case "confirm":
