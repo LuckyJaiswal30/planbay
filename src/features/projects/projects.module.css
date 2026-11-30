@@ -1,0 +1,183 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--gap);
+}
+
+.card {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.card[data-paused] {
+  opacity: 0.7;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.card h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.open:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.open::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.desc {
+  display: -webkit-box;
+  margin-top: 4px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 13.5px;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.stage > div small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stage > div b {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 15px;
+}
+
+.dots {
+  display: flex;
+  gap: 4px;
+}
+
+.dots i {
+  width: 18px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line-strong);
+}
+
+.dots i[data-state="done"] {
+  background: var(--ink);
+}
+
+.dots i[data-state="now"] {
+  background: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+.meter {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.meter div {
+  display: flex;
+  justify-content: space-between;
+}
+
+.meter small {
+  color: var(--muted);
+}
+
+.foot {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.links a:hover {
+  color: var(--ink);
+}
+
+.late {
+  color: var(--bad);
+  font-weight: 600;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.steps button {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  width: 100%;
+  padding: 8px 2px;
+  border-radius: var(--radius-md);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.steps button:hover {
+  background: var(--sunken);
+}
+
+.steps span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--line-strong);
+  font-weight: 600;
+}
+
+.steps [data-state="done"] span {
+  background: var(--ink);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+.steps [data-state="now"] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.steps [data-state="now"] span {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.match {
+  margin-left: 6px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+}

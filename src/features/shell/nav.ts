@@ -6,11 +6,12 @@ export type NavItem = { href: string; label: string; icon: IconName; key: string
 export const NAV: NavItem[] = [
   { href: "/", label: "Overview", icon: "overview", key: "o" },
   { href: "/tasks", label: "Tasks", icon: "tasks", key: "t" },
+  { href: "/projects", label: "Projects", icon: "projects", key: "j" },
 ];
 
 export const MORE: NavItem[] = [];
 
-export const MOBILE_TABS = ["/", "/tasks"];
+export const MOBILE_TABS = ["/", "/tasks", "/projects"];
 
 export const isActive = (path: string, href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
 
