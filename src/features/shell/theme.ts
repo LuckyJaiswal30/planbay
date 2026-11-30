@@ -29,8 +29,8 @@ export function switchTheme(choice: ThemeChoice, from?: Point) {
     .then(() =>
       document.documentElement.animate(
         { clipPath: [`circle(0px at ${from.x}px ${from.y}px)`, `circle(${radius}px at ${from.x}px ${from.y}px)`] },
-        { duration: 600, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" }
-      )
+        { duration: 600, easing: "cubic-bezier(0.65, 0, 0.35, 1)", pseudoElement: "::view-transition-new(root)" },
+      ),
     )
     .catch(() => {});
 }

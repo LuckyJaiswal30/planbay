@@ -62,8 +62,7 @@ export function formatClock(seconds: number) {
   return [s / 3600, (s % 3600) / 60, s % 60].map((v) => pad(Math.floor(v))).join(":");
 }
 
-export const formatDate = (date: IsoDate | Date, options: Intl.DateTimeFormatOptions) =>
-  (typeof date === "string" ? fromIso(date) : date).toLocaleDateString(LOCALE, options);
+export const formatDate = (date: IsoDate | Date, options: Intl.DateTimeFormatOptions) => (typeof date === "string" ? fromIso(date) : date).toLocaleDateString(LOCALE, options);
 
 export const shortDate = (date: IsoDate) => formatDate(date, { day: "numeric", month: "short" });
 

@@ -31,7 +31,17 @@ export function NewPasswordInput({ name = "password", label = "Password", autoFo
         </span>
       }
     >
-      <input name={name} type="password" autoComplete="new-password" required minLength={MIN_PASSWORD} maxLength={72} autoFocus={autoFocus} value={value} onChange={(e) => setValue(e.target.value)} />
+      <input
+        name={name}
+        type="password"
+        autoComplete="new-password"
+        required
+        minLength={MIN_PASSWORD}
+        maxLength={72}
+        autoFocus={autoFocus}
+        value={value}
+        onChange={(e) => setValue(e.target.value)}
+      />
     </Field>
   );
 }
@@ -54,7 +64,14 @@ export function SignInForm({ next, notice }: { next?: string; notice?: Notice })
       <Field label="Email">
         <input name="email" type="email" autoComplete="email" required autoFocus defaultValue={state.values?.email} />
       </Field>
-      <Field label="Password" hint={<Link href="/forgot-password" className={styles.link}>Forgot your password?</Link>}>
+      <Field
+        label="Password"
+        hint={
+          <Link href="/forgot-password" className={styles.link}>
+            Forgot your password?
+          </Link>
+        }
+      >
         <input name="password" type="password" autoComplete="current-password" required />
       </Field>
       <Status state={state} />

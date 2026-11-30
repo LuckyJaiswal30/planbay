@@ -46,7 +46,19 @@ export function Switch({ checked, onChange, label, hint }: { checked: boolean; o
 
 type Option<T> = { value: T; label: ReactNode; icon?: IconName };
 
-export function Segmented<T extends string>({ value, options, onChange, label, small }: { value: T; options: Option<T>[]; onChange: (value: T) => void; label: string; small?: boolean }) {
+export function Segmented<T extends string>({
+  value,
+  options,
+  onChange,
+  label,
+  small,
+}: {
+  value: T;
+  options: Option<T>[];
+  onChange: (value: T) => void;
+  label: string;
+  small?: boolean;
+}) {
   return (
     <div className={cx(styles.segmented, small && styles.small)} role="group" aria-label={label}>
       {options.map((o) => (
