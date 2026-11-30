@@ -159,6 +159,9 @@ export function PinnedNote({ className }: { className?: string }) {
         <>
           <h3 className={styles.pinnedTitle}>{note.title || "Untitled"}</h3>
           <p className={styles.pinnedBody}>{note.body.slice(0, 300)}</p>
+          <Link className={buttonClass({ size: "sm" })} href={`/library?note=${note.id}`}>
+            Open note <Icon name="go" size={14} />
+          </Link>
         </>
       ) : (
         <Note>Notes you pin show up here.</Note>
