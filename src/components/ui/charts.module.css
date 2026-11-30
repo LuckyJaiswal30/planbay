@@ -3,3 +3,183 @@
   height: 32px;
   color: var(--ink);
 }
+
+.area {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 6px 10px;
+  margin: 0;
+}
+
+.yAxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 11.5px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.plot {
+  position: relative;
+  min-height: 0;
+}
+
+.plot svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.gridLine {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+
+.fill {
+  fill: color-mix(in srgb, var(--ink) 8%, transparent);
+}
+
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line[data-dashed] {
+  stroke: var(--muted);
+  stroke-dasharray: 5 5;
+  stroke-width: 1.6;
+}
+
+.cursor {
+  stroke: var(--line-strong);
+}
+
+.dot {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--surface);
+  pointer-events: none;
+}
+
+.dot[data-dashed] {
+  background: var(--muted);
+}
+
+.tip {
+  position: absolute;
+  top: 0;
+  z-index: 2;
+  display: grid;
+  gap: 2px;
+  min-width: 130px;
+  padding: 8px 10px;
+  translate: 12px 0;
+  border-radius: var(--radius-md);
+  background: var(--inverse);
+  color: var(--inverse-ink);
+  box-shadow: var(--shadow-pop);
+  font-size: 12px;
+  pointer-events: none;
+}
+
+.tip[data-left] {
+  translate: calc(-100% - 12px) 0;
+}
+
+.tip span {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--inverse-muted);
+}
+
+.tip strong {
+  color: var(--inverse-ink);
+}
+
+.xAxis {
+  position: relative;
+  grid-column: 2;
+  height: 16px;
+  color: var(--muted);
+  font-size: 11.5px;
+}
+
+.xAxis span {
+  position: absolute;
+  translate: -50% 0;
+  white-space: nowrap;
+}
+
+.bars {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  align-items: end;
+  gap: 6px;
+}
+
+.bar {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 6px;
+  height: 100%;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+}
+
+.barFill {
+  position: relative;
+  width: 100%;
+  min-height: 3px;
+  border-radius: 6px 6px 2px 2px;
+  background: color-mix(in srgb, var(--ink) 18%, var(--sunken));
+  transition: background var(--fast);
+}
+
+.bar[data-on] .barFill,
+.barFill:hover,
+.barFill:focus-visible {
+  background: var(--ink);
+}
+
+.barTip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  padding: 3px 7px;
+  translate: -50% 0;
+  border-radius: 6px;
+  background: var(--inverse);
+  color: var(--inverse-ink);
+  font-size: 11.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.barFill:hover .barTip,
+.barFill:focus-visible .barTip {
+  opacity: 1;
+}
+
+.barLabel {
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+  white-space: nowrap;
+}
