@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { Icon, type IconName } from "./icon";
@@ -45,12 +46,25 @@ export function Popover({ trigger, children, align = "end", label }: Props) {
   );
 }
 
-export function MenuItem({ icon, onClick, danger, children, hint }: { icon?: IconName; onClick: () => void; danger?: boolean; children: ReactNode; hint?: ReactNode }) {
-  return (
-    <button type="button" className={cx(styles.item, danger && styles.danger)} onClick={onClick}>
+type ItemProps = { icon?: IconName; onClick: () => void; href?: string; danger?: boolean; children: ReactNode; hint?: ReactNode };
+
+/** A row in a popover menu. With `href` it navigates; `onClick` still runs, usually to close the menu. */
+export function MenuItem({ icon, onClick, href, danger, children, hint }: ItemProps) {
+  const content = (
+    <>
       {icon && <Icon name={icon} size={16} />}
       {children}
-      {hint}
+      {hint && <span className={styles.hint}>{hint}</span>}
+    </>
+  );
+  const className = cx(styles.item, danger && styles.danger);
+  return href ? (
+    <Link href={href} className={className} onClick={onClick}>
+      {content}
+    </Link>
+  ) : (
+    <button type="button" className={className} onClick={onClick}>
+      {content}
     </button>
   );
 }

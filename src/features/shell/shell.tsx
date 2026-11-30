@@ -1,0 +1,55 @@
+"use client";
+
+import { use, useEffect, useState, ViewTransition, type ReactNode } from "react";
+import { browser } from "react-dom";
+import { useWorkspace } from "@/features/workspace/store";
+import { MenuSheet, TabBar } from "./mobile";
+import { Rail } from "./rail";
+import styles from "./shell.module.css";
+import { Toasts } from "./toasts";
+import { TopBar } from "./top-bar";
+
+/** Dates and times depend on the visitor's own time zone, which only the browser knows, so the workspace renders there. */
+export function BrowserOnly({ children }: { children: ReactNode }) {
+  use(browser("Planbay shows dates and times in your own time zone, which only the browser knows."));
+  return children;
+}
+
+export function Shell({ children }: { children: ReactNode }) {
+  const { ws } = useWorkspace();
+  const [menu, setMenu] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dataset.density = ws.profile.density;
+  }, [ws.profile.density]);
+
+  return (
+    <div className={styles.root}>
+      <a className={styles.skip} href="#main">
+        Skip to content
+      </a>
+      <Rail />
+      <TopBar onMenu={() => setMenu(true)} />
+      <main id="main" className={styles.main} tabIndex={-1}>
+        <ViewTransition default="none" enter="page" exit="page">
+          {children}
+        </ViewTransition>
+      </main>
+      <TabBar onMore={() => setMenu(true)} />
+      {menu && <MenuSheet onClose={() => setMenu(false)} />}
+      <Toasts />
+    </div>
+  );
+}
+
+export function ShellSkeleton() {
+  return (
+    <div className={styles.root} aria-busy="true" aria-label="Loading your workspace">
+      <div className={styles.skeleton}>
+        <i />
+        <i />
+        <i />
+      </div>
+    </div>
+  );
+}
