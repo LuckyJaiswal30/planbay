@@ -11,6 +11,7 @@ export const NAV: NavItem[] = [
   { href: "/projects", label: "Projects", icon: "projects", key: "j" },
   { href: "/library", label: "Library", icon: "library", key: "l" },
   { href: "/people", label: "People", icon: "people", key: "e" },
+  { href: "/reports", label: "Reports", icon: "reports", key: "r" },
 ];
 
 export const MORE: NavItem[] = [];

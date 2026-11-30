@@ -43,3 +43,40 @@ export function averageProgress(projects: Project[]) {
   const active = projects.filter((p) => p.status === "active");
   return active.length ? active.reduce((sum, p) => sum + p.progress, 0) / active.length : 0;
 }
+
+export type WeekStats = {
+  start: string;
+  label: string;
+  focusDone: number;
+  focusPlanned: number;
+  meetings: number;
+  shipped: number;
+  dueShipped: number;
+  onTimeCount: number;
+  onTime: number | null;
+};
+
+/** One row per week, oldest first, ending with the current week. Hours are decimal; on time is a percentage or null. */
+export function weeklySeries(ws: Workspace, weeks: number, startsOn = 1, today = todayIso()): WeekStats[] {
+  const current = startOfWeek(today, startsOn);
+  return Array.from({ length: weeks }, (_, i) => {
+    const start = addDays(current, -7 * (weeks - 1 - i));
+    const dates = new Set(Array.from({ length: 7 }, (_, d) => addDays(start, d)));
+    const blocks = ws.blocks.filter((b) => dates.has(b.date) && b.status !== "skipped");
+    const minutes = (list: typeof blocks) => list.reduce((sum, b) => sum + b.dur_min, 0) / 60;
+    const shipped = ws.tasks.filter((t) => t.done_at && dates.has(doneOn(t)!));
+    const withDue = shipped.filter((t) => t.due);
+    const onTimeCount = withDue.filter((t) => doneOn(t)! <= t.due!).length;
+    return {
+      start,
+      label: new Date(`${start}T00:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short" }),
+      focusDone: minutes(blocks.filter((b) => isFocus(b) && b.status === "done")),
+      focusPlanned: minutes(blocks.filter(isFocus)),
+      meetings: minutes(blocks.filter((b) => b.kind === "meeting")),
+      shipped: shipped.length,
+      dueShipped: withDue.length,
+      onTimeCount,
+      onTime: withDue.length ? Math.round((onTimeCount / withDue.length) * 100) : null,
+    };
+  });
+}
