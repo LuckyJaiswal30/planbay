@@ -2,20 +2,26 @@
 
 import { usePathname } from "next/navigation";
 import { useTransition } from "react";
+import { Kbd } from "@/components/ui/badges";
 import { BrandMark } from "@/components/ui/brand-mark";
+import { Button } from "@/components/ui/button";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { MenuDivider, MenuItem, Popover } from "@/components/ui/popover";
+import { usePanels } from "@/features/panels/panels";
 import { useWorkspace } from "@/features/workspace/store";
 import { centerOf } from "@/lib/motion";
 import { initials } from "@/lib/names";
 import type { ThemeChoice } from "@/lib/theme";
 import { signOut } from "@/server/actions/auth";
+import { CREATE, useCreate } from "./create";
 import { MORE, titleFor } from "./nav";
+import { Notifications } from "./notifications";
 import styles from "./shell.module.css";
 import { switchTheme, useTheme } from "./theme";
 
 export function TopBar({ onMenu }: { onMenu: () => void }) {
   const path = usePathname();
+  const { open } = usePanels();
   return (
     <header className={styles.top}>
       <div className={styles.mobileHead}>
@@ -26,8 +32,15 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
         <span>{titleFor(path)}</span>
       </div>
       <div className={`${styles.bar} glass`}>
+        <button type="button" className={`${styles.search} ${styles.desktopOnly}`} onClick={() => open({ type: "search" })}>
+          <Icon name="search" size={17} />
+          Search
+          <Kbd>⌘K</Kbd>
+        </button>
         <ThemeToggle />
+        <Notifications />
         <AccountMenu />
+        <NewMenu />
       </div>
     </header>
   );
@@ -54,8 +67,39 @@ const THEMES: { value: ThemeChoice; label: string; icon: IconName }[] = [
   { value: "system", label: "Match system", icon: "monitor" },
 ];
 
+function NewMenu() {
+  const create = useCreate();
+  return (
+    <Popover
+      label="Create"
+      trigger={(props) => (
+        <Button variant="primary" icon="plus" aria-label="Create new" {...props}>
+          <span className={styles.desktopOnly}>New</span>
+        </Button>
+      )}
+    >
+      {(close) =>
+        CREATE.map((c) => (
+          <MenuItem
+            key={c.kind}
+            icon={c.icon}
+            hint={c.key && <Kbd>{c.key}</Kbd>}
+            onClick={() => {
+              close();
+              create(c.kind);
+            }}
+          >
+            {c.label}
+          </MenuItem>
+        ))
+      }
+    </Popover>
+  );
+}
+
 function AccountMenu() {
   const { ws, account } = useWorkspace();
+  const { open } = usePanels();
   const { choice } = useTheme();
   const [leaving, startLeaving] = useTransition();
   return (
@@ -85,6 +129,16 @@ function AccountMenu() {
               {m.label}
             </MenuItem>
           ))}
+          <MenuItem
+            icon="keyboard"
+            hint={<Kbd>?</Kbd>}
+            onClick={() => {
+              close();
+              open({ type: "shortcuts" });
+            }}
+          >
+            Keyboard shortcuts
+          </MenuItem>
           <MenuDivider />
           <MenuItem icon="logout" danger onClick={() => startLeaving(() => signOut())}>
             {leaving ? "Signing out…" : "Sign out"}

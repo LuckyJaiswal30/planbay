@@ -14,6 +14,8 @@ export type Panel =
   | { type: "event"; id?: string; draft?: Partial<CalEvent> }
   | { type: "link"; id?: string; draft?: Partial<LinkItem> }
   | { type: "person"; id?: string; draft?: Partial<Person> }
+  | { type: "search" }
+  | { type: "shortcuts" }
   | { type: "project"; id?: string; draft?: Partial<Project> }
   | { type: "confirm"; title: string; body: string; confirm: string; danger?: boolean; run: () => void };
 
