@@ -1,0 +1,199 @@
+.field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.field small,
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.control,
+.field :is(input:not([type="checkbox"], [type="radio"], [type="range"]), select, textarea) {
+  width: 100%;
+  min-height: var(--control-h);
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line);
+  outline: none;
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.field textarea {
+  min-height: 92px;
+  resize: vertical;
+  field-sizing: content;
+  max-height: 50vh;
+}
+
+.control:focus,
+.field :is(input, select, textarea):focus,
+.tags:focus-within {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.field [aria-invalid="true"] {
+  box-shadow: inset 0 0 0 2px var(--bad);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  cursor: pointer;
+}
+
+.switch small {
+  display: block;
+  color: var(--muted);
+  font-size: 12.5px;
+}
+
+.switch input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.track {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 25px;
+  border-radius: 999px;
+  background: var(--line-strong);
+  transition: background var(--fast) var(--ease);
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  inset: 3px auto 3px 3px;
+  width: 19px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: translate var(--slow) var(--spring);
+}
+
+.switch input:checked + .track {
+  background: var(--ink);
+}
+
+.switch input:checked + .track::after {
+  translate: 17px 0;
+  background: var(--bg);
+}
+
+.switch input:focus-visible + .track {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.segmented button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: calc(var(--control-h) - 6px);
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.segmented button:hover {
+  color: var(--ink);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.small button {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 12.5px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-h);
+  padding: 5px 8px;
+  border-radius: var(--radius-md);
+  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.tags input {
+  flex: 1;
+  min-width: 80px;
+  border: 0;
+  background: none;
+  outline: none;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stepper > span:first-child {
+  flex: 1;
+  color: var(--ink-2);
+  font-size: 13px;
+}
+
+.stepper b {
+  min-width: 56px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.message {
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  font-size: 13.5px;
+}
+
+.error {
+  background: var(--bad-bg);
+  color: var(--bad);
+}
+
+.success {
+  background: var(--ok-bg);
+  color: var(--ok);
+}
