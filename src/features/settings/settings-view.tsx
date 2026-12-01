@@ -4,6 +4,7 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ViewTransition } from "react";
 import { PageHeader } from "@/components/ui/card";
 import { Icon, type IconName } from "@/components/ui/icon";
+import { AutomationTab } from "./automation-tab";
 import { DataTab } from "./data-tab";
 import { AppearanceTab, ProfileTab, WorkspaceTab } from "./profile-tabs";
 import { SecurityTab } from "./security-tab";
@@ -12,6 +13,7 @@ import styles from "./settings.module.css";
 const TABS = [
   { id: "profile", label: "Profile", icon: "user", Tab: ProfileTab },
   { id: "workspace", label: "Workspace", icon: "sliders", Tab: WorkspaceTab },
+  { id: "automation", label: "Automation", icon: "spark", Tab: AutomationTab },
   { id: "appearance", label: "Appearance", icon: "sun", Tab: AppearanceTab },
   { id: "data", label: "Data", icon: "database", Tab: DataTab },
   { id: "security", label: "Security", icon: "lock", Tab: SecurityTab },

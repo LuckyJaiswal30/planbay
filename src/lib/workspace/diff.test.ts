@@ -18,6 +18,7 @@ const empty = (): Workspace => ({
     storage_quota: 524288000,
     vault_salt: null,
     vault_check: null,
+    rollover: "ask",
   },
   projects: [],
   tasks: [],

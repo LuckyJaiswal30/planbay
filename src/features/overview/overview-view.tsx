@@ -16,6 +16,7 @@ import { streak } from "@/lib/workspace/stats";
 import { ComingUp, PinnedNote, ProjectProgress, UpNext, WeekNumbers } from "./cards";
 import { NowCard } from "./now-card";
 import { Onboarding } from "./onboarding";
+import { RolloverPrompt } from "./rollover";
 import styles from "./overview.module.css";
 
 export function OverviewView() {
@@ -74,6 +75,7 @@ export function OverviewView() {
         <Onboarding />
       ) : (
         <div className={styles.grid}>
+          <RolloverPrompt className={styles.span12} />
           <NowCard className={styles.span5} />
           <WeekNumbers className={styles.span7} />
           <Card className={styles.span12} aria-labelledby="week-title">
