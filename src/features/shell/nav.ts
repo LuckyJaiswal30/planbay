@@ -14,7 +14,7 @@ export const NAV: NavItem[] = [
   { href: "/reports", label: "Reports", icon: "reports", key: "r" },
 ];
 
-export const MORE: NavItem[] = [];
+export const MORE: NavItem[] = [{ href: "/settings", label: "Settings", icon: "settings", key: "s" }];
 
 export const MOBILE_TABS = ["/", "/planner", "/tasks", "/projects"];
 
