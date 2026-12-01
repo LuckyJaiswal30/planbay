@@ -9,6 +9,7 @@ import { safeNext } from "@/server/proxy/routes";
 import { createClient } from "@/lib/supabase/server";
 import { requestInfo, siteOrigin } from "@/server/request";
 import { timesBreached } from "@/server/security/breached-password";
+import { noteSignIn } from "@/server/security/devices";
 import { recordEvent } from "@/server/security/events";
 import { hitLimits, waitMessage, type Limit } from "@/server/security/rate-limit";
 
@@ -45,13 +46,14 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   if (limited) return { error: limited, values };
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword(parsed.data);
+  const { data: session, error } = await supabase.auth.signInWithPassword(parsed.data);
   if (error) {
     if (error.code === "email_not_confirmed") return { error: "Confirm your email first. The link is in your inbox.", values };
     return { error: error.code === "invalid_credentials" ? "That email and password don't match an account." : error.message, values };
   }
 
   await recordEvent(supabase, "signed_in");
+  await noteSignIn(session.user.id, parsed.data.email);
   const next = safeNext(text(form, "next"));
   const { data } = await supabase.auth.getClaims();
   redirect(needsSecondStep(data?.claims) ? `/verify${next === "/" ? "" : `?next=${encodeURIComponent(next)}`}` : next);
@@ -80,6 +82,7 @@ export async function signUp(_: FormState, form: FormData): Promise<FormState> {
   if (!data.session) return { message: `Check ${parsed.data.email} for a link to confirm your account.`, values };
 
   await recordEvent(supabase, "signed_in");
+  await noteSignIn(data.session.user.id, parsed.data.email);
   redirect("/");
 }
 
@@ -134,9 +137,10 @@ export async function reportSecurityEvent(kind: (typeof BROWSER_EVENTS)[number])
   if (data?.claims) await recordEvent(supabase, kind);
 }
 
-export async function signOut(scope: "local" | "global" = "local") {
+export async function signOut(scope: "local" | "global" = "local", reason?: "idle") {
   const supabase = await createClient();
   if (scope === "global") await recordEvent(supabase, "signed_out_everywhere");
+  if (reason === "idle") await recordEvent(supabase, "locked_idle");
   await supabase.auth.signOut({ scope });
-  redirect("/login");
+  redirect(reason === "idle" ? "/login?notice=idle" : "/login");
 }

@@ -9,6 +9,7 @@ import { MenuSheet, TabBar } from "./mobile";
 import { Rail } from "./rail";
 import styles from "./shell.module.css";
 import { Toasts } from "./toasts";
+import { useIdleSignOut } from "./use-idle-sign-out";
 import { TopBar } from "./top-bar";
 
 /** Dates and times depend on the visitor's own time zone, which only the browser knows, so the workspace renders there. */
@@ -20,6 +21,7 @@ export function BrowserOnly({ children }: { children: ReactNode }) {
 export function Shell({ children }: { children: ReactNode }) {
   const { ws } = useWorkspace();
   const [menu, setMenu] = useState(false);
+  useIdleSignOut(ws.profile.idle_lock_min);
 
   useEffect(() => {
     document.documentElement.dataset.density = ws.profile.density;

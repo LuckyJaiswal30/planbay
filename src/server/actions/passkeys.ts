@@ -6,6 +6,7 @@ import { createAdminClient, createClient } from "@/lib/supabase/server";
 import { needsSecondStep } from "@/lib/two-step";
 import { safeNext } from "@/server/proxy/routes";
 import { requestInfo } from "@/server/request";
+import { noteSignIn } from "@/server/security/devices";
 import { recordEvent } from "@/server/security/events";
 import { hitLimits, waitMessage } from "@/server/security/rate-limit";
 
@@ -130,6 +131,7 @@ export async function finishPasskeySignIn(id: string, credential: unknown, next?
   }
 
   await recordEvent(supabase, "passkey_signed_in");
+  await noteSignIn(data.user.id, data.user.email ?? "");
   const target = safeNext(next);
   const { data: after } = await supabase.auth.getClaims();
   redirect(needsSecondStep(after?.claims) ? `/verify${target === "/" ? "" : `?next=${encodeURIComponent(target)}`}` : target);

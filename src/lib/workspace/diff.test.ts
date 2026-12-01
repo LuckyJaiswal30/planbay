@@ -14,6 +14,7 @@ const empty = (): Workspace => ({
     week_start: 1,
     density: "comfortable",
     onboarded: true,
+    idle_lock_min: 0,
   },
   projects: [],
   tasks: [],

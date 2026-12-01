@@ -107,6 +107,7 @@ export const profileSchema = z
     week_start: z.union([z.literal(0), z.literal(1)]),
     density: z.enum(["comfortable", "compact"]),
     onboarded: z.boolean(),
+    idle_lock_min: z.union([z.literal(0), z.literal(15), z.literal(30), z.literal(60), z.literal(240)]),
   })
   .refine((p) => p.day_end > p.day_start, "The day has to end after it starts.");
 

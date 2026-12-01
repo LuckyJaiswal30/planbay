@@ -3,6 +3,7 @@ import type { NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { needsSecondStep } from "@/lib/two-step";
 import { safeNext } from "@/server/proxy/routes";
+import { noteSignIn as noteDevice } from "@/server/security/devices";
 import { recordEvent } from "@/server/security/events";
 
 const back = (message: string): never => redirect(`/login?error=${encodeURIComponent(message.slice(0, 200))}`);
@@ -21,10 +22,11 @@ export async function GET(request: NextRequest) {
   if (!code) back("The sign-in provider didn't send a code. Try again.");
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.exchangeCodeForSession(code!);
+  const { data: session, error } = await supabase.auth.exchangeCodeForSession(code!);
   if (error) back("Sign-in didn't finish. Start again from this browser, without switching browsers halfway.");
 
   await recordEvent(supabase, "signed_in");
+  if (session.user) await noteDevice(session.user.id, session.user.email ?? "");
   const { data } = await supabase.auth.getClaims();
   redirect(needsSecondStep(data?.claims) ? `/verify${next === "/" ? "" : `?next=${encodeURIComponent(next)}`}` : next);
 }
