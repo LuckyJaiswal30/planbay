@@ -103,6 +103,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"files": {
+                  Row: {
+                    "created_at": string,"encrypted": boolean,"id": string,"iv": string | null,"mime": string,"name": string,"path": string,"project_id": string | null,"size": number,"updated_at": string,"user_id": string,"version": number
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"encrypted"?: boolean,"id"?: string,"iv"?: string | null,"mime"?: string,"name": string,"path": string,"project_id"?: string | null,"size"?: number,"updated_at"?: string,"user_id"?: string,"version"?: number
+                  }
+                  Update: {
+                    "created_at"?: string,"encrypted"?: boolean,"id"?: string,"iv"?: string | null,"mime"?: string,"name"?: string,"path"?: string,"project_id"?: string | null,"size"?: number,"updated_at"?: string,"user_id"?: string,"version"?: number
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "files_project_id_fkey"
+      columns: ["project_id"]
+isOneToOne: false
+      referencedRelation: "projects"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"known_devices": {
                   Row: {
                     "device_hash": string,"first_seen": string,"ip": string | null,"label": string,"last_seen": string,"user_id": string
@@ -187,14 +207,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"day_end": number,"day_start": number,"density": string,"focus_goal_hours": number,"full_name": string,"id": string,"idle_lock_min": number,"onboarded": boolean,"title": string,"updated_at": string,"week_start": number,"workspace_name": string
+                    "created_at": string,"day_end": number,"day_start": number,"density": string,"focus_goal_hours": number,"full_name": string,"id": string,"idle_lock_min": number,"onboarded": boolean,"storage_quota": number,"title": string,"updated_at": string,"vault_check": string | null,"vault_salt": string | null,"week_start": number,"workspace_name": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id": string,"idle_lock_min"?: number,"onboarded"?: boolean,"title"?: string,"updated_at"?: string,"week_start"?: number,"workspace_name"?: string
+                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id": string,"idle_lock_min"?: number,"onboarded"?: boolean,"storage_quota"?: number,"title"?: string,"updated_at"?: string,"vault_check"?: string | null,"vault_salt"?: string | null,"week_start"?: number,"workspace_name"?: string
                   }
                   Update: {
-                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id"?: string,"idle_lock_min"?: number,"onboarded"?: boolean,"title"?: string,"updated_at"?: string,"week_start"?: number,"workspace_name"?: string
+                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id"?: string,"idle_lock_min"?: number,"onboarded"?: boolean,"storage_quota"?: number,"title"?: string,"updated_at"?: string,"vault_check"?: string | null,"vault_salt"?: string | null,"week_start"?: number,"workspace_name"?: string
                   }
                   Relationships: [
                     
@@ -295,6 +315,11 @@ isOneToOne: false
                            },
 "mfa_satisfied":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"my_storage":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "quota": number,"used": number
+            }[]
                            },
 "trust_passkey":
 { Args: { "p_passkey": string,"p_user": string }; Returns: boolean

@@ -29,6 +29,7 @@ export function DataTab() {
     ["Notes", ws.notes.length],
     ["Links", ws.links.length],
     ["People", ws.people.length],
+    ["Files", ws.files.length],
   ];
 
   const exportPlanner = () => {
@@ -65,7 +66,7 @@ export function DataTab() {
         <div className={styles.row}>
           <span>
             Everything as JSON
-            <small>Projects, tasks, blocks, events, notes, links and people.</small>
+            <small>Projects, tasks, blocks, events, notes, links, people and file names.</small>
           </span>
           <Button icon="download" onClick={() => download(`shipdeck-${today()}.json`, JSON.stringify(ws, null, 2), "application/json")}>
             Export JSON

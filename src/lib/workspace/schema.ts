@@ -83,6 +83,20 @@ export const schemas = {
     last_contacted: date.nullable(),
     next_follow_up: date.nullable(),
   }),
+  files: z.object({
+    ...base,
+    name: name(255),
+    path: z.string().min(1).max(600),
+    size: z.int().min(0),
+    mime: text(200),
+    project_id: ref,
+    version: z.int().min(1),
+    encrypted: z.boolean(),
+    iv: z
+      .string()
+      .regex(/^[A-Za-z0-9+/]{16}$/)
+      .nullable(),
+  }),
   activity: z.object({
     ...base,
     kind: text(40),
@@ -108,6 +122,11 @@ export const profileSchema = z
     density: z.enum(["comfortable", "compact"]),
     onboarded: z.boolean(),
     idle_lock_min: z.union([z.literal(0), z.literal(15), z.literal(30), z.literal(60), z.literal(240)]),
+    vault_salt: z
+      .string()
+      .regex(/^[A-Za-z0-9+/]{22}==$/)
+      .nullable(),
+    vault_check: z.string().min(40).max(200).nullable(),
   })
   .refine((p) => p.day_end > p.day_start, "The day has to end after it starts.");
 

@@ -31,14 +31,12 @@ export async function noteSignIn(userId: string, email: string) {
 
     const where = ip !== "unknown" ? ` from ${ip}` : "";
     await admin.from("security_events").insert({ user_id: userId, kind: "new_device", ip, user_agent: userAgent });
-    await admin
-      .from("activity")
-      .insert({
-        user_id: userId,
-        kind: "security",
-        text: `New sign-in: ${label}${where}. If this wasn't you, change your password and sign out everywhere.`,
-        href: "/settings?tab=security",
-      });
+    await admin.from("activity").insert({
+      user_id: userId,
+      kind: "security",
+      text: `New sign-in: ${label}${where}. If this wasn't you, change your password and sign out everywhere.`,
+      href: "/settings?tab=security",
+    });
     await sendMail(
       email,
       "New sign-in to Shipdeck",

@@ -19,6 +19,7 @@ export type CalEvent = Row<"events", { kind: EventKind }>;
 export type Note = Row<"notes"> & { updated_at?: string };
 export type LinkItem = Row<"links">;
 export type Person = Row<"people">;
+export type FileItem = Row<"files"> & { updated_at?: string };
 export type Activity = Row<"activity">;
 
 export type RowOf = {
@@ -29,11 +30,12 @@ export type RowOf = {
   notes: Note;
   links: LinkItem;
   people: Person;
+  files: FileItem;
   activity: Activity;
 };
 
 /** Order matters: rows are saved in this order and deleted in reverse, so references always point at something that exists. */
-export const COLLECTIONS = ["projects", "tasks", "blocks", "events", "notes", "links", "people", "activity"] as const satisfies (keyof RowOf)[];
+export const COLLECTIONS = ["projects", "tasks", "blocks", "events", "notes", "links", "people", "files", "activity"] as const satisfies (keyof RowOf)[];
 export type Collection = (typeof COLLECTIONS)[number];
 
 export type Workspace = { profile: Profile } & { [K in Collection]: RowOf[K][] };

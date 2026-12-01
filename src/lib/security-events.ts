@@ -10,10 +10,12 @@ export const SECURITY_EVENTS = {
   passkey_signed_in: "Signed in with a passkey",
   new_device: "Signed in from a new device",
   locked_idle: "Signed out after being idle",
+  vault_created: "Set up the file vault",
+  vault_removed: "Removed the file vault",
 } as const;
 
 /** Events the browser may report after it finishes a step with Supabase directly. Everything else is recorded on the server. */
-export const BROWSER_EVENTS = ["two_step_verified", "two_step_added", "two_step_removed"] as const satisfies (keyof typeof SECURITY_EVENTS)[];
+export const BROWSER_EVENTS = ["two_step_verified", "two_step_added", "two_step_removed", "vault_created", "vault_removed"] as const satisfies (keyof typeof SECURITY_EVENTS)[];
 
 export type SecurityEvent = keyof typeof SECURITY_EVENTS;
 

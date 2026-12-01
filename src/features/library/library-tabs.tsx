@@ -11,6 +11,7 @@ export function LibraryTabs() {
   const tabs = [
     { href: "/library", label: "Notes", count: ws.notes.length },
     { href: "/library/links", label: "Links", count: ws.links.length },
+    { href: "/library/files", label: "Files", count: ws.files.length },
   ];
   return (
     <nav className={styles.tabs} aria-label="Library">

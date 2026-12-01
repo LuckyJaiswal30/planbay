@@ -9,7 +9,8 @@ export type Account = { id: string; email: string };
 export type SaveState = "saved" | "saving" | "error";
 export type Toast = { id: number; text: string; tone?: "error" | "ok"; undo?: () => void };
 type Log = Pick<Activity, "kind" | "text"> & { href?: string | null };
-type UpdateOptions = { undo?: boolean; log?: Log };
+/** `local` shows a change that is already saved elsewhere (like an uploaded file), so only its log entry is sent. */
+type UpdateOptions = { undo?: boolean; log?: Log; local?: boolean };
 
 type Store = {
   ws: Workspace;
@@ -77,7 +78,7 @@ export function WorkspaceProvider({ initial, account, range: initialRange, child
     const message = change(next);
     if (options?.log) next.activity = [activityRow(options.log), ...next.activity].slice(0, 60);
     show(next);
-    save(prev, next);
+    save(options?.local ? { ...next, activity: prev.activity } : prev, next);
     if (!message) return;
     const undo = () => {
       const now = current.current;
