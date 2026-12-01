@@ -2,7 +2,13 @@ export const SECURITY_EVENTS = {
   signed_in: "Signed in",
   password_changed: "Password changed",
   signed_out_everywhere: "Signed out everywhere",
+  two_step_verified: "Passed the two-step check",
+  two_step_added: "Turned on two-step sign-in",
+  two_step_removed: "Removed an authenticator",
 } as const;
+
+/** Events the browser may report after it finishes a step with Supabase directly. Everything else is recorded on the server. */
+export const BROWSER_EVENTS = ["two_step_verified", "two_step_added", "two_step_removed"] as const satisfies (keyof typeof SECURITY_EVENTS)[];
 
 export type SecurityEvent = keyof typeof SECURITY_EVENTS;
 

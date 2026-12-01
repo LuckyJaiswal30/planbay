@@ -3,6 +3,8 @@
 import { redirect } from "next/navigation";
 import * as z from "zod";
 import { newPassword } from "@/lib/password";
+import { BROWSER_EVENTS } from "@/lib/security-events";
+import { needsSecondStep } from "@/lib/two-step";
 import { safeNext } from "@/server/proxy/routes";
 import { createClient } from "@/lib/supabase/server";
 import { requestInfo, siteOrigin } from "@/server/request";
@@ -50,7 +52,9 @@ export async function signIn(_: FormState, form: FormData): Promise<FormState> {
   }
 
   await recordEvent(supabase, "signed_in");
-  redirect(safeNext(text(form, "next")));
+  const next = safeNext(text(form, "next"));
+  const { data } = await supabase.auth.getClaims();
+  redirect(needsSecondStep(data?.claims) ? `/verify${next === "/" ? "" : `?next=${encodeURIComponent(next)}`}` : next);
 }
 
 export async function signUp(_: FormState, form: FormData): Promise<FormState> {
@@ -120,6 +124,14 @@ export async function updatePassword(_: FormState, form: FormData): Promise<Form
   await recordEvent(supabase, "password_changed");
   if (inSettings) return { message: "Password changed." };
   redirect("/");
+}
+
+/** Lets the browser log a security step it completed with Supabase directly, such as adding an authenticator. */
+export async function reportSecurityEvent(kind: (typeof BROWSER_EVENTS)[number]) {
+  if (!(BROWSER_EVENTS as readonly string[]).includes(kind)) return;
+  const supabase = await createClient();
+  const { data } = await supabase.auth.getClaims();
+  if (data?.claims) await recordEvent(supabase, kind);
 }
 
 export async function signOut(scope: "local" | "global" = "local") {
