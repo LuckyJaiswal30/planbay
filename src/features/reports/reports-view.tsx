@@ -14,6 +14,7 @@ import { isFocus } from "@/lib/workspace/blocks";
 import { doneOn } from "@/lib/workspace/queries";
 import { weeklySeries, type WeekStats } from "@/lib/workspace/stats";
 import { BLOCK_KIND, STAGES, type BlockKind } from "@/lib/workspace/types";
+import { EstimatesCard } from "./estimates-card";
 import { Heatmap } from "./heatmap";
 import styles from "./reports.module.css";
 
@@ -235,6 +236,7 @@ export function ReportsView() {
             </ul>
           )}
         </Card>
+        <EstimatesCard className={styles.span12} />
         <Card className={styles.span12} aria-label="Activity">
           <CardHeader title="Activity" sub="Each square is a day: focus hours plus shipped tasks" />
           <Heatmap weeks={26} />

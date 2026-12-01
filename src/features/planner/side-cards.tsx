@@ -8,6 +8,7 @@ import { usePanels } from "@/features/panels/panels";
 import { useWorkspace } from "@/features/workspace/store";
 import { addDays, formatDate, formatDuration, formatHours, today } from "@/lib/dates";
 import { focusMinutes } from "@/lib/workspace/blocks";
+import { calibration, planLength } from "@/lib/workspace/insights";
 import { taskKey } from "@/lib/workspace/queries";
 import { blocksOn, bookedMinutes } from "@/lib/workspace/schedule";
 import styles from "./planner.module.css";
@@ -115,6 +116,7 @@ export function Unplanned() {
   const date = today();
   const soon = addDays(date, 7);
   const planned = new Set(ws.blocks.filter((b) => b.date >= date && b.task_id).map((b) => b.task_id));
+  const { factor } = calibration(ws);
   const tasks = ws.tasks
     .filter((t) => t.status !== "done" && t.status !== "backlog" && !planned.has(t.id) && (!t.due || t.due <= soon))
     .sort((a, b) => (a.due ?? "9999").localeCompare(b.due ?? "9999"))
@@ -132,13 +134,13 @@ export function Unplanned() {
                 <b>{t.title}</b>
                 <small>
                   {taskKey(t, ws.projects)}
-                  {t.estimate_min ? `, ${formatDuration(t.estimate_min)} to plan` : ""}
+                  {t.estimate_min ? `, ${formatDuration(planLength(ws, t, factor))} to plan` : ""}
                 </small>
               </span>
               <Button
                 size="sm"
                 icon="planner"
-                onClick={() => open({ type: "block", draft: { title: t.title, task_id: t.id, project_id: t.project_id, date, dur_min: t.estimate_min ?? 60 } })}
+                onClick={() => open({ type: "block", draft: { title: t.title, task_id: t.id, project_id: t.project_id, date, dur_min: planLength(ws, t, factor) } })}
               >
                 Plan time
               </Button>
