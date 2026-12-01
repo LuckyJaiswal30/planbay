@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { SUPABASE_KEY, SUPABASE_URL } from "@/lib/supabase/config";
+import { needsSecondStep } from "@/lib/two-step";
 import { contentSecurityPolicy, createNonce } from "./csp";
 import { decide, type Visitor } from "./routes";
 
@@ -38,8 +39,9 @@ export async function handleRequest(request: NextRequest) {
   });
 
   const { data } = await supabase.auth.getClaims();
-  const visitor: Visitor = data?.claims ? "member" : "guest";
-  const decision = decide(request.nextUrl.pathname, visitor);
+  const claims = data?.claims;
+  const visitor: Visitor = !claims ? "guest" : needsSecondStep(claims) ? "unverified" : "member";
+  const decision = decide(request.nextUrl.pathname, visitor, request.nextUrl.searchParams.get("next"));
 
   if (decision.type === "rewrite") {
     const rewritten = NextResponse.rewrite(new URL(decision.to, request.url), { request: { headers: forwardedHeaders() } });

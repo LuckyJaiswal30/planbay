@@ -242,8 +242,14 @@ isOneToOne: false
             "before_user_created":
 { Args: { "event": Json }; Returns: Json
                            },
+"custom_access_token":
+{ Args: { "event": Json }; Returns: Json
+                           },
 "hit_rate_limit":
 { Args: { "p_bucket": string,"p_max": number,"p_window_seconds": number }; Returns: number
+                           },
+"mfa_satisfied":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            }
           }
           Enums: {

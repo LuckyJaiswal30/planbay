@@ -29,4 +29,17 @@ describe("route rules", () => {
     expect(safeNext("https://evil.example")).toBe("/");
     expect(safeNext(null)).toBe("/");
   });
+
+  it("holds unverified members at the two-step check", () => {
+    expect(decide("/tasks", "unverified")).toEqual({ type: "redirect", to: "/verify?next=%2Ftasks" });
+    expect(decide("/login", "unverified")).toEqual({ type: "redirect", to: "/verify" });
+    expect(decide("/verify", "unverified")).toEqual({ type: "next" });
+    expect(decide("/auth/signout", "unverified")).toEqual({ type: "next" });
+  });
+
+  it("sends verified members on from the check", () => {
+    expect(decide("/verify", "member", "/planner")).toEqual({ type: "redirect", to: "/planner" });
+    expect(decide("/verify", "member", "//evil.example")).toEqual({ type: "redirect", to: "/" });
+    expect(decide("/verify", "guest")).toEqual({ type: "redirect", to: "/login" });
+  });
 });
