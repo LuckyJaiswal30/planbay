@@ -3,12 +3,13 @@
 import { Chip, Tag } from "@/components/ui/badges";
 import { Button } from "@/components/ui/button";
 import { CommitInput, CommitTextarea, Field, FieldRow, Segmented, TagInput } from "@/components/ui/form";
-import { Meta, MiniList, Row, SectionLabel } from "@/components/ui/layout";
+import { Meta, MiniList, Note, Row, SectionLabel } from "@/components/ui/layout";
 import { Sheet } from "@/components/ui/sheet";
 import { Missing, usePanels } from "@/features/panels/panels";
 import { useEditable } from "@/features/panels/use-editable";
 import { useWorkspace } from "@/features/workspace/store";
-import { addDays, dueLabel, formatDate, formatTime, timeAgo, today } from "@/lib/dates";
+import { addDays, dueLabel, formatDate, formatDuration, formatTime, timeAgo, today } from "@/lib/dates";
+import { adjusted, calibration, describeFactor, loggedMinutes, planLength } from "@/lib/workspace/insights";
 import { byId, newTask, taskKey } from "@/lib/workspace/queries";
 import { BLOCK_STATUS, PRIORITY, TASK_STATUS, TASK_STATUSES, type Priority, type Task } from "@/lib/workspace/types";
 import { withCode } from "./text";
@@ -30,6 +31,9 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
     );
 
   const project = byId(ws.projects, task.project_id);
+  const { factor } = calibration(ws);
+  const logged = isNew ? 0 : loggedMinutes(ws, task.id);
+  const realistic = task.estimate_min && factor && Math.abs(factor - 1) > 0.1 ? adjusted(task.estimate_min, factor) : null;
   const planned = ws.blocks.filter((b) => b.task_id === task.id).sort((a, b) => a.date.localeCompare(b.date) || a.start_min - b.start_min);
   const title = isNew ? "New task" : task.title;
 
@@ -88,7 +92,7 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
             </Button>
             <Button
               icon="planner"
-              onClick={() => open({ type: "block", draft: { title: task.title, task_id: task.id, project_id: task.project_id, dur_min: task.estimate_min ?? 60 } })}
+              onClick={() => open({ type: "block", draft: { title: task.title, task_id: task.id, project_id: task.project_id, dur_min: planLength(ws, task, factor) } })}
             >
               Plan time for it
             </Button>
@@ -186,6 +190,16 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
           </select>
         </Field>
       </FieldRow>
+      {(logged > 0 || realistic) && (
+        <Note>
+          {logged > 0 && (task.estimate_min ? `Logged ${formatDuration(logged)} of ${formatDuration(task.estimate_min)}. ` : `Logged ${formatDuration(logged)} so far. `)}
+          {realistic && (
+            <>
+              {describeFactor(factor!)}, so plan about <b>{formatDuration(realistic)}</b>.
+            </>
+          )}
+        </Note>
+      )}
       <Row>
         <Chip onClick={() => set({ due: today() })}>Today</Chip>
         <Chip onClick={() => set({ due: addDays(today(), 1) })}>Tomorrow</Chip>
