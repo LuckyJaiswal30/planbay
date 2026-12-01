@@ -13,6 +13,7 @@ import { download, toCsv } from "@/lib/download";
 import { BLOCK_KIND } from "@/lib/workspace/types";
 import { deleteAccount, eraseWorkspace, signInAgain } from "@/server/actions/account";
 import { fetchWorkspace } from "@/server/actions/workspace";
+import { BackupsCard } from "./backups-card";
 import styles from "./settings.module.css";
 
 export function DataTab() {
@@ -61,6 +62,7 @@ export function DataTab() {
         <CardHeader title="What's stored" sub="In the database, readable only by your account" />
         <Tiles items={counts} />
       </Card>
+      <BackupsCard />
       <Card>
         <CardHeader title="Export" sub="Take everything with you" />
         <div className={styles.row}>
