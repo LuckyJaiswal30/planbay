@@ -28,6 +28,7 @@ const empty = (): Workspace => ({
   links: [],
   people: [],
   files: [],
+  interruptions: [],
   activity: [],
 });
 

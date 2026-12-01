@@ -250,5 +250,5 @@ export function createSample(today: string, startsOn = 1): Omit<Workspace, "prof
     person("Sample: Sam Okafor", "Designer", "Freelance", ["collaborator"], 30, null),
   ];
 
-  return { projects, tasks, blocks, events, notes, links, people, files: [], activity: [] };
+  return { projects, tasks, blocks, events, notes, links, people, files: [], interruptions: [], activity: [] };
 }

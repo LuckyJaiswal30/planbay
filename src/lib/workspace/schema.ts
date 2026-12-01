@@ -99,6 +99,15 @@ export const schemas = {
       .regex(/^[A-Za-z0-9+/]{16}$/)
       .nullable(),
   }),
+  interruptions: z.object({
+    ...base,
+    at: stamp,
+    reason: z.enum(["message", "meeting", "person", "bug", "other"]),
+    minutes: z.int().min(0).max(480),
+    block_id: ref,
+    task_id: ref,
+    note: text(500),
+  }),
   activity: z.object({
     ...base,
     kind: text(40),

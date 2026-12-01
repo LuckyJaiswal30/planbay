@@ -1,6 +1,7 @@
 "use client";
 
 import { EventPanel } from "@/features/calendar/event-panel";
+import { InterruptPanel } from "@/features/interruptions/interrupt-panel";
 import { LinkPanel } from "@/features/library/link-panel";
 import { PersonPanel } from "@/features/people/person-panel";
 import { SearchPalette } from "@/features/search/search-palette";
@@ -32,6 +33,8 @@ export function PanelHost() {
       return <ProjectPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
     case "resume":
       return <ResumePanel key={panel.taskId} taskId={panel.taskId} onClose={close} />;
+    case "interrupt":
+      return <InterruptPanel onClose={close} />;
     case "search":
       return <SearchPalette onClose={close} />;
     case "shortcuts":

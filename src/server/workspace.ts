@@ -13,6 +13,7 @@ export async function loadWorkspace(range: DateRange): Promise<Workspace> {
     const q = supabase.from(name).select("*");
     if (name === "blocks") return q.gte("date", range.from).lte("date", range.to).order("date").order("start_min");
     if (name === "activity") return q.order("created_at", { ascending: false }).limit(60);
+    if (name === "interruptions") return q.gte("at", range.from).order("at");
     return q.order("created_at");
   };
 
