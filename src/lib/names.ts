@@ -8,7 +8,7 @@ const words = (name: string) => name.trim().split(/\s+/).filter(Boolean);
 export const firstName = (fullName: string) => words(fullName)[0] ?? "";
 
 /** Past this many characters a greeting switches to a smaller size, so long names still fit on a phone. */
-export const LONG_NAME = 12;
+const LONG_NAME = 12;
 
 export const isLongName = (name: string) => graphemes(name).length > LONG_NAME;
 

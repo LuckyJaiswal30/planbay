@@ -4,7 +4,7 @@ import { BrandMark } from "@/components/ui/brand-mark";
 import { buttonClass } from "@/components/ui/button";
 import styles from "./legal.module.css";
 
-export const LEGAL_UPDATED = "1 December 2026";
+const LEGAL_UPDATED = "1 December 2026";
 
 /** The frame for the privacy policy and terms: plain reading layout, links between them and back home. */
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {

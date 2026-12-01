@@ -17,7 +17,7 @@ function Status({ state }: { state: FormState }) {
   return null;
 }
 
-export function NewPasswordInput({ name = "password", label = "Password", autoFocus }: { name?: string; label?: string; autoFocus?: boolean }) {
+function NewPasswordInput({ name = "password", label = "Password", autoFocus }: { name?: string; label?: string; autoFocus?: boolean }) {
   const [value, setValue] = useState("");
   const { score, label: strength } = passwordStrength(value);
   return (

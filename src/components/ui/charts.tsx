@@ -16,7 +16,7 @@ export function Sparkline({ values }: { values: number[] }) {
 }
 
 /** Rounds up to 1, 2, 2.5 or 5 times a power of ten, so axes land on readable numbers. */
-export function niceCeil(value: number) {
+function niceCeil(value: number) {
   const power = 10 ** Math.floor(Math.log10(Math.max(value, 1e-9)));
   const n = value / power;
   return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * power;

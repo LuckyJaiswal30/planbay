@@ -4,7 +4,7 @@ import { doneOn } from "./queries";
 import type { Project, Workspace } from "./types";
 
 /** Days with finished focus time or a shipped task, each mapped to its minutes of focus and number of tasks shipped. */
-export function activityByDay(ws: Workspace) {
+function activityByDay(ws: Workspace) {
   const days = new Map<string, { minutes: number; shipped: number }>();
   const at = (date: string) => days.get(date) ?? days.set(date, { minutes: 0, shipped: 0 }).get(date)!;
   ws.blocks.forEach((b) => b.status === "done" && isFocus(b) && (at(b.date).minutes += b.dur_min));
