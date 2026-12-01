@@ -15,6 +15,7 @@ export type Panel =
   | { type: "link"; id?: string; draft?: Partial<LinkItem> }
   | { type: "person"; id?: string; draft?: Partial<Person> }
   | { type: "resume"; taskId: string }
+  | { type: "interrupt" }
   | { type: "search" }
   | { type: "shortcuts" }
   | { type: "project"; id?: string; draft?: Partial<Project> }

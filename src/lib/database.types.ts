@@ -123,6 +123,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"interruptions": {
+                  Row: {
+                    "at": string,"block_id": string | null,"created_at": string,"id": string,"minutes": number,"note": string,"reason": string,"task_id": string | null,"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "at"?: string,"block_id"?: string | null,"created_at"?: string,"id"?: string,"minutes"?: number,"note"?: string,"reason"?: string,"task_id"?: string | null,"updated_at"?: string,"user_id"?: string
+                  }
+                  Update: {
+                    "at"?: string,"block_id"?: string | null,"created_at"?: string,"id"?: string,"minutes"?: number,"note"?: string,"reason"?: string,"task_id"?: string | null,"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "interruptions_block_id_fkey"
+      columns: ["block_id"]
+isOneToOne: false
+      referencedRelation: "blocks"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "interruptions_task_id_fkey"
+      columns: ["task_id"]
+isOneToOne: false
+      referencedRelation: "tasks"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"known_devices": {
                   Row: {
                     "device_hash": string,"first_seen": string,"ip": string | null,"label": string,"last_seen": string,"user_id": string

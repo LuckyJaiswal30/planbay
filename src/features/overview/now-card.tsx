@@ -94,6 +94,11 @@ export function NowCard({ className }: { className?: string }) {
             <Button size="sm" onClick={extend}>
               +15 min
             </Button>
+            {current && current.status !== "done" && (
+              <Button size="sm" icon="pause" onClick={() => open({ type: "interrupt" })}>
+                Interrupted
+              </Button>
+            )}
             {current && current.status !== "done" ? (
               <Button variant="primary" size="sm" icon="check" onClick={finish}>
                 Done

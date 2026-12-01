@@ -40,6 +40,10 @@ export function useShortcuts() {
         e.preventDefault();
         return open({ type: e.key === "?" ? "shortcuts" : "search" });
       }
+      if (key === "i") {
+        e.preventDefault();
+        return open({ type: "interrupt" });
+      }
       if (key === "g") {
         e.preventDefault();
         goPressed.current = Date.now();
@@ -67,7 +71,7 @@ export function ShortcutsSheet({ onClose }: { onClose: () => void }) {
         ["Close a panel or menu", ["Esc"]],
       ],
     },
-    { title: "Create", keys: CREATE.filter((c) => c.key).map((c) => [c.label, [c.key!]]) },
+    { title: "Create", keys: [...CREATE.filter((c) => c.key).map((c): [string, string[]] => [c.label, [c.key!]]), ["Log an interruption", ["I"]]] },
     { title: "Go to", keys: [...NAV, ...MORE].map((n) => [n.label, ["G", n.key.toUpperCase()]]) },
     {
       title: "Planner block",
