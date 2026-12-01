@@ -66,10 +66,16 @@ export function createSample(today: string, startsOn = 1): Omit<Workspace, "prof
     labels,
     done_at: doneDaysAgo === undefined ? null : stamp(doneDaysAgo, 14 + (number % 5)),
     sort: number,
+    resume_note: "",
+    resume_at: null,
     created_at: stamp(40),
   });
   const tasks = [
-    task(api, "Add idempotency keys to `POST /refunds`", "doing", "high", day(1), 120, ["api"]),
+    {
+      ...task(api, "Add idempotency keys to `POST /refunds`", "doing", "high", day(1), 120, ["api"]),
+      resume_note: "Next: reuse the stored response when the key repeats",
+      resume_at: stamp(1),
+    },
     task(api, "Document the error format", "todo", "normal", day(3), 90, ["docs"]),
     task(api, "Rate limit the public endpoints", "todo", "high", day(5), 120, ["security"]),
     task(api, "Refund total off by one cent", "review", "urgent", day(0), 60, ["bug"]),

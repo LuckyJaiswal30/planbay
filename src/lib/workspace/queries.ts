@@ -30,6 +30,8 @@ export function newTask(ws: Workspace, fields: Partial<Task> = {}): Task {
     labels: [],
     done_at: null,
     sort: Date.now(),
+    resume_note: "",
+    resume_at: null,
     created_at: new Date().toISOString(),
     ...fields,
   };

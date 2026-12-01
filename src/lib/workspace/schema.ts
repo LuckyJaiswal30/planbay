@@ -44,6 +44,8 @@ export const schemas = {
     labels: tags,
     done_at: stamp.nullable(),
     sort: z.number(),
+    resume_note: text(500),
+    resume_at: stamp.nullable(),
   }),
   blocks: z
     .object({

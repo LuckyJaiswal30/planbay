@@ -47,8 +47,11 @@ export function NowCard({ className }: { className?: string }) {
       { undo: true },
     );
 
-  const finish = () =>
-    current &&
+  const task = byId(ws.tasks, headline?.task_id);
+
+  /** Finishes the block and, when it was for an open task, asks where you left off. */
+  const finish = () => {
+    if (!current) return;
     update(
       (d) => {
         d.blocks.find((x) => x.id === current.id)!.status = "done";
@@ -56,6 +59,8 @@ export function NowCard({ className }: { className?: string }) {
       },
       { undo: true, log: { kind: "done", text: `Finished ${current.title}`, href: "/planner" } },
     );
+    if (task && task.status !== "done") open({ type: "resume", taskId: task.id });
+  };
 
   return (
     <Card dark className={className} aria-labelledby="now-title">
@@ -71,6 +76,14 @@ export function NowCard({ className }: { className?: string }) {
             {formatTime(headline.start_min)}–{formatTime(headline.start_min + headline.dur_min)}
             {project && <span>, {project.name}</span>}
           </p>
+          {task?.resume_note && task.status !== "done" && (
+            <p className={styles.resume}>
+              <Icon name="undo" size={14} />
+              <span>
+                <b>Last time:</b> {task.resume_note}
+              </span>
+            </p>
+          )}
           {current && (
             <div className={styles.timer}>
               <span>{formatClock((now - current.start_min) * 60)}</span>

@@ -34,6 +34,7 @@ export function BlockPanel({ id, draft, onClose }: { id?: string; draft?: Partia
     );
 
   const project = byId(ws.projects, b.project_id);
+  const task = byId(ws.tasks, b.task_id);
   const openTasks = ws.tasks.filter((t) => t.status !== "done" && (!b.project_id || t.project_id === b.project_id));
   const earlier = ws.blocks.filter((x) => x.date === b.date && x.id !== b.id && x.start_min < b.start_min).sort((x, y) => y.start_min - x.start_min);
 
@@ -215,6 +216,24 @@ export function BlockPanel({ id, draft, onClose }: { id?: string; draft?: Partia
             onChange={setStatus}
             options={Object.entries(BLOCK_STATUS).map(([value, label]) => ({ value: value as BlockStatus, label }))}
           />
+          {task && task.status !== "done" && (
+            <Field label="Where you left off" hint={`Saved on ${task.title}, and shown the next time you work on it`}>
+              <CommitTextarea
+                value={task.resume_note}
+                onCommit={(v) =>
+                  update((d) => {
+                    const row = d.tasks.find((t) => t.id === task.id);
+                    if (!row) return;
+                    row.resume_note = v.trim();
+                    row.resume_at = v.trim() ? new Date().toISOString() : null;
+                  })
+                }
+                rows={2}
+                maxLength={500}
+                placeholder="Next: check the off-by-one in the lexer"
+              />
+            </Field>
+          )}
         </>
       )}
 
