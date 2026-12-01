@@ -2,6 +2,7 @@
 
 import { use, useEffect, useState, ViewTransition, type ReactNode } from "react";
 import { browser } from "react-dom";
+import { AutoRollover } from "@/features/overview/rollover";
 import { PanelHost } from "@/features/panels/panel-host";
 import { PanelsProvider } from "@/features/panels/panels";
 import { useWorkspace } from "@/features/workspace/store";
@@ -43,6 +44,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <TabBar onMore={() => setMenu(true)} />
         {menu && <MenuSheet onClose={() => setMenu(false)} />}
         <PanelHost />
+        <AutoRollover />
         <Toasts />
       </div>
     </PanelsProvider>

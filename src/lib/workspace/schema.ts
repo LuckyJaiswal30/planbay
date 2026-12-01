@@ -129,6 +129,7 @@ export const profileSchema = z
       .regex(/^[A-Za-z0-9+/]{22}==$/)
       .nullable(),
     vault_check: z.string().min(40).max(200).nullable(),
+    rollover: z.enum(["ask", "auto", "off"]),
   })
   .refine((p) => p.day_end > p.day_start, "The day has to end after it starts.");
 

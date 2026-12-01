@@ -11,7 +11,10 @@ type Tables = Database["public"]["Tables"];
 /** A row as the browser sees it: the owner is implied, updated_at is kept by the database, and checked text columns get their exact values. */
 type Row<T extends keyof Tables, Exact = object> = Omit<Tables[T]["Row"], "user_id" | "updated_at" | keyof Exact> & Exact;
 
-export type Profile = Omit<Tables["profiles"]["Row"], "created_at" | "updated_at" | "density"> & { density: "comfortable" | "compact" };
+export type Profile = Omit<Tables["profiles"]["Row"], "created_at" | "updated_at" | "density" | "rollover"> & {
+  density: "comfortable" | "compact";
+  rollover: "ask" | "auto" | "off";
+};
 export type Project = Row<"projects", { status: ProjectStatus }>;
 export type Task = Row<"tasks", { status: TaskStatus; priority: Priority }>;
 export type Block = Row<"blocks", { kind: BlockKind; status: BlockStatus }>;
