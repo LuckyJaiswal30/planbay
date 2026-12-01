@@ -14,7 +14,7 @@ import { KEY_PATTERN, newProject, projectStats, suggestKey } from "@/lib/workspa
 import { PROJECT_STATUS, STAGES, TASK_STATUS, type Project, type ProjectStatus } from "@/lib/workspace/types";
 import styles from "./projects.module.css";
 
-const PROJECT_COLUMNS = ["tasks", "blocks", "events", "notes", "links"] as const;
+const PROJECT_COLUMNS = ["tasks", "blocks", "events", "notes", "links", "files"] as const;
 
 export function ProjectPanel({ id, draft, onClose }: { id?: string; draft?: Partial<Project>; onClose: () => void }) {
   const { ws, update } = useWorkspace();

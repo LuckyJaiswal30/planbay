@@ -93,6 +93,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
       keywords: `${l.url} ${l.tags.join(" ")}`,
       run: () => window.open(l.url, "_blank", "noopener,noreferrer"),
     })),
+    ...ws.files.map((f) => ({ group: "Files", label: f.name, hint: "File", icon: "doc" as const, run: go(`/library/files?q=${encodeURIComponent(f.name)}`) })),
     ...ws.people.map((p) => ({
       group: "People",
       label: p.name,

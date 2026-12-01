@@ -15,6 +15,9 @@ const empty = (): Workspace => ({
     density: "comfortable",
     onboarded: true,
     idle_lock_min: 0,
+    storage_quota: 524288000,
+    vault_salt: null,
+    vault_check: null,
   },
   projects: [],
   tasks: [],
@@ -23,6 +26,7 @@ const empty = (): Workspace => ({
   notes: [],
   links: [],
   people: [],
+  files: [],
   activity: [],
 });
 
