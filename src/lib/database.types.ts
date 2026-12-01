@@ -123,6 +123,40 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"github_deliveries": {
+                  Row: {
+                    "hook_id": string,"id": string,"received_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "hook_id": string,"id": string,"received_at"?: string
+                  }
+                  Update: {
+                    "hook_id"?: string,"id"?: string,"received_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "github_deliveries_hook_id_fkey"
+      columns: ["hook_id"]
+isOneToOne: false
+      referencedRelation: "github_hooks"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"github_hooks": {
+                  Row: {
+                    "created_at": string,"id": string,"last_delivery_at": string | null,"last_event": string | null,"secret": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"last_delivery_at"?: string | null,"last_event"?: string | null,"secret": string,"user_id"?: string
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"last_delivery_at"?: string | null,"last_event"?: string | null,"secret"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"interruptions": {
                   Row: {
                     "at": string,"block_id": string | null,"created_at": string,"id": string,"minutes": number,"note": string,"reason": string,"task_id": string | null,"updated_at": string,"user_id": string
