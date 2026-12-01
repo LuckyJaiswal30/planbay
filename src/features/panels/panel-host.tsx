@@ -7,6 +7,7 @@ import { SearchPalette } from "@/features/search/search-palette";
 import { ShortcutsSheet, useShortcuts } from "@/features/search/shortcuts";
 import { BlockPanel } from "@/features/planner/block-panel";
 import { ProjectPanel } from "@/features/projects/project-panel";
+import { ResumePanel } from "@/features/tasks/resume-panel";
 import { TaskPanel } from "@/features/tasks/task-panel";
 import { ConfirmPanel, usePanels } from "./panels";
 
@@ -29,6 +30,8 @@ export function PanelHost() {
       return <PersonPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
     case "project":
       return <ProjectPanel key={key} id={panel.id} draft={panel.draft} onClose={close} />;
+    case "resume":
+      return <ResumePanel key={panel.taskId} taskId={panel.taskId} onClose={close} />;
     case "search":
       return <SearchPalette onClose={close} />;
     case "shortcuts":

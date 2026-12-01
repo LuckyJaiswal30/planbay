@@ -263,14 +263,14 @@ isOneToOne: false
                   ]
                 },"tasks": {
                   Row: {
-                    "created_at": string,"done_at": string | null,"due": string | null,"estimate_min": number | null,"id": string,"labels": (string)[],"notes": string,"number": number,"priority": string,"project_id": string | null,"sort": number,"status": string,"title": string,"updated_at": string,"user_id": string
+                    "created_at": string,"done_at": string | null,"due": string | null,"estimate_min": number | null,"id": string,"labels": (string)[],"notes": string,"number": number,"priority": string,"project_id": string | null,"resume_at": string | null,"resume_note": string,"sort": number,"status": string,"title": string,"updated_at": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"done_at"?: string | null,"due"?: string | null,"estimate_min"?: number | null,"id"?: string,"labels"?: (string)[],"notes"?: string,"number"?: number,"priority"?: string,"project_id"?: string | null,"sort"?: number,"status"?: string,"title": string,"updated_at"?: string,"user_id"?: string
+                    "created_at"?: string,"done_at"?: string | null,"due"?: string | null,"estimate_min"?: number | null,"id"?: string,"labels"?: (string)[],"notes"?: string,"number"?: number,"priority"?: string,"project_id"?: string | null,"resume_at"?: string | null,"resume_note"?: string,"sort"?: number,"status"?: string,"title": string,"updated_at"?: string,"user_id"?: string
                   }
                   Update: {
-                    "created_at"?: string,"done_at"?: string | null,"due"?: string | null,"estimate_min"?: number | null,"id"?: string,"labels"?: (string)[],"notes"?: string,"number"?: number,"priority"?: string,"project_id"?: string | null,"sort"?: number,"status"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string
+                    "created_at"?: string,"done_at"?: string | null,"due"?: string | null,"estimate_min"?: number | null,"id"?: string,"labels"?: (string)[],"notes"?: string,"number"?: number,"priority"?: string,"project_id"?: string | null,"resume_at"?: string | null,"resume_note"?: string,"sort"?: number,"status"?: string,"title"?: string,"updated_at"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {

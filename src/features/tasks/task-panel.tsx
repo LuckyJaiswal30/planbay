@@ -8,7 +8,7 @@ import { Sheet } from "@/components/ui/sheet";
 import { Missing, usePanels } from "@/features/panels/panels";
 import { useEditable } from "@/features/panels/use-editable";
 import { useWorkspace } from "@/features/workspace/store";
-import { addDays, dueLabel, formatDate, formatTime, today } from "@/lib/dates";
+import { addDays, dueLabel, formatDate, formatTime, timeAgo, today } from "@/lib/dates";
 import { byId, newTask, taskKey } from "@/lib/workspace/queries";
 import { BLOCK_STATUS, PRIORITY, TASK_STATUS, TASK_STATUSES, type Priority, type Task } from "@/lib/workspace/types";
 import { withCode } from "./text";
@@ -110,6 +110,18 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
           <CommitInput value={task.title} onCommit={(v) => v.trim() && set({ title: v.trim() })} maxLength={300} />
         )}
       </Field>
+
+      {!isNew && task.status !== "done" && (
+        <Field label="Where you left off" hint={task.resume_at ? `Written ${timeAgo(task.resume_at)}` : "The very next step, so coming back takes seconds"}>
+          <CommitTextarea
+            value={task.resume_note}
+            onCommit={(v) => set({ resume_note: v.trim(), resume_at: v.trim() ? new Date().toISOString() : null })}
+            rows={2}
+            maxLength={500}
+            placeholder="Next: check the off-by-one in the lexer"
+          />
+        </Field>
+      )}
 
       {!isNew && (
         <Meta
