@@ -4,10 +4,12 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, FormMessage } from "@/components/ui/form";
+import type { OAuthProvider } from "@/lib/oauth";
 import { MIN_PASSWORD, passwordStrength } from "@/lib/password";
 import { requestReset, signIn, signUp, updatePassword, type FormState } from "@/server/actions/auth";
 import styles from "./auth.module.css";
 import { PasskeyButton } from "./passkey-button";
+import { ProviderButtons } from "./provider-buttons";
 
 function Status({ state }: { state: FormState }) {
   if (state.error) return <FormMessage tone="error">{state.error}</FormMessage>;
@@ -54,18 +56,21 @@ const NOTICES = {
 };
 export type Notice = keyof typeof NOTICES;
 
-export function SignInForm({ next, notice, passkeys }: { next?: string; notice?: Notice; passkeys?: boolean }) {
+type Methods = { providers?: OAuthProvider[]; passkeys?: boolean };
+
+export function SignInForm({ next, notice, error, providers = [], passkeys }: { next?: string; notice?: Notice; error?: string } & Methods) {
   const [state, action, pending] = useActionState(signIn, {});
-  const [passkeyError, setPasskeyError] = useState("");
+  const [passkeyError, setPasskeyError] = useState(error ?? "");
   return (
     <form action={action} className={styles.form}>
       <h1>Welcome back</h1>
       <p className={styles.sub}>Sign in to your workspace.</p>
       {notice && !state.error && <FormMessage tone="success">{NOTICES[notice]}</FormMessage>}
       {passkeyError && !state.error && <FormMessage tone="error">{passkeyError}</FormMessage>}
-      {passkeys && (
+      {(passkeys || providers.length > 0) && (
         <>
-          <PasskeyButton next={next} onError={setPasskeyError} />
+          {passkeys && <PasskeyButton next={next} onError={setPasskeyError} />}
+          <ProviderButtons providers={providers} verb="Continue with" next={next} />
           <p className={styles.or}>or use your email</p>
         </>
       )}
@@ -94,12 +99,18 @@ export function SignInForm({ next, notice, passkeys }: { next?: string; notice?:
   );
 }
 
-export function SignUpForm() {
+export function SignUpForm({ providers = [] }: Methods) {
   const [state, action, pending] = useActionState(signUp, {});
   return (
     <form action={action} className={styles.form}>
       <h1>Create your workspace</h1>
       <p className={styles.sub}>Free, private to you, and ready in a minute.</p>
+      {providers.length > 0 && (
+        <>
+          <ProviderButtons providers={providers} verb="Sign up with" />
+          <p className={styles.or}>or use your email</p>
+        </>
+      )}
       <Field label="Your name">
         <input name="name" autoComplete="name" required maxLength={120} autoFocus defaultValue={state.values?.name} />
       </Field>
