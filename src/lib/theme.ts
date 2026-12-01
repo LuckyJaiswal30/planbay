@@ -16,7 +16,7 @@ export function readTheme(): ThemeChoice {
   }
 }
 
-export const prefersDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
+const prefersDark = () => matchMedia("(prefers-color-scheme: dark)").matches;
 
 export const resolveTheme = (choice: ThemeChoice) => (choice === "dark" || (choice === "system" && prefersDark()) ? "dark" : "light");
 

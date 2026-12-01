@@ -3,7 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/database.types";
 
 /** Private buckets where each account keeps a folder named after its user id. */
-export const USER_BUCKETS = ["files", "backups"] as const;
+const USER_BUCKETS = ["files", "backups"] as const;
 
 /** Removes everything in an account's folders. Buckets that don't exist yet are skipped. */
 export async function purgeUserStorage(client: SupabaseClient<Database>, userId: string) {

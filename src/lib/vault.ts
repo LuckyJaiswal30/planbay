@@ -4,7 +4,7 @@
  * server never sees the passphrase or the key, and a forgotten passphrase can't be reset.
  */
 const CHECK = "shipdeck-vault-v1";
-export const ITERATIONS = 600_000;
+const ITERATIONS = 600_000;
 export const MIN_PASSPHRASE = 12;
 
 const toBase64 = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes));

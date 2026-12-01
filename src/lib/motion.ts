@@ -1,8 +1,8 @@
 export type Point = { x: number; y: number };
 
-export const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-export const canMorph = () => typeof document.startViewTransition === "function" && !document.hidden && !prefersReducedMotion();
+const canMorph = () => typeof document.startViewTransition === "function" && !document.hidden && !prefersReducedMotion();
 
 /** Runs a DOM change inside a View Transition, or straight away when the browser can't or the visitor prefers less motion. */
 export function morph(change: () => void) {
