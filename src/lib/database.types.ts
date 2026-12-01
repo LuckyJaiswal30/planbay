@@ -143,6 +143,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"passkey_sessions": {
+                  Row: {
+                    "created_at": string,"session_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"session_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"session_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"people": {
                   Row: {
                     "company": string,"created_at": string,"email": string,"id": string,"last_contacted": string | null,"name": string,"next_follow_up": string | null,"notes": string,"role": string,"tags": (string)[],"updated_at": string,"url": string,"user_id": string
@@ -233,6 +247,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"trusted_passkeys": {
+                  Row: {
+                    "created_at": string,"passkey_id": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"passkey_id": string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"passkey_id"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 }
           }
           Views: {
@@ -248,8 +276,14 @@ isOneToOne: false
 "hit_rate_limit":
 { Args: { "p_bucket": string,"p_max": number,"p_window_seconds": number }; Returns: number
                            },
+"mark_passkey_session":
+{ Args: { "p_credential": string,"p_session": string,"p_user": string }; Returns: boolean
+                           },
 "mfa_satisfied":
 { Args: Record<PropertyKey, never>; Returns: boolean
+                           },
+"trust_passkey":
+{ Args: { "p_passkey": string,"p_user": string }; Returns: boolean
                            }
           }
           Enums: {
