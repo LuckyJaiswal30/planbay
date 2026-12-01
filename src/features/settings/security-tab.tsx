@@ -4,7 +4,9 @@ import { useEffect, useState, useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Note } from "@/components/ui/layout";
+import { pillSelectClass } from "@/components/ui/form";
 import { NewPasswordForm } from "@/features/auth/forms";
+import { useWorkspace } from "@/features/workspace/store";
 import { timeAgo } from "@/lib/dates";
 import { browserName, SECURITY_EVENTS, type SecurityEvent } from "@/lib/security-events";
 import { createClient } from "@/lib/supabase/browser";
@@ -30,11 +32,32 @@ export function SecurityTab() {
   );
 }
 
+const IDLE = [0, 15, 30, 60, 240] as const;
+
 function SessionsCard() {
+  const { ws, update } = useWorkspace();
   const [pending, start] = useTransition();
   return (
     <Card>
       <CardHeader title="Sessions" />
+      <div className={styles.row}>
+        <span>
+          Sign out when idle
+          <small>Signs this browser out after no clicks or typing for this long.</small>
+        </span>
+        <select
+          className={pillSelectClass}
+          aria-label="Sign out when idle"
+          value={ws.profile.idle_lock_min}
+          onChange={(e) => update((d) => void (d.profile.idle_lock_min = Number(e.target.value) as (typeof IDLE)[number]))}
+        >
+          {IDLE.map((m) => (
+            <option key={m} value={m}>
+              {m === 0 ? "Never" : m < 60 ? `${m} minutes` : `${m / 60} ${m === 60 ? "hour" : "hours"}`}
+            </option>
+          ))}
+        </select>
+      </div>
       <div className={styles.row}>
         <span>
           Sign out on this device

@@ -103,6 +103,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"known_devices": {
+                  Row: {
+                    "device_hash": string,"first_seen": string,"ip": string | null,"label": string,"last_seen": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "device_hash": string,"first_seen"?: string,"ip"?: string | null,"label"?: string,"last_seen"?: string,"user_id": string
+                  }
+                  Update: {
+                    "device_hash"?: string,"first_seen"?: string,"ip"?: string | null,"label"?: string,"last_seen"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"links": {
                   Row: {
                     "created_at": string,"description": string,"id": string,"project_id": string | null,"tags": (string)[],"title": string,"updated_at": string,"url": string,"user_id": string
@@ -173,14 +187,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"day_end": number,"day_start": number,"density": string,"focus_goal_hours": number,"full_name": string,"id": string,"onboarded": boolean,"title": string,"updated_at": string,"week_start": number,"workspace_name": string
+                    "created_at": string,"day_end": number,"day_start": number,"density": string,"focus_goal_hours": number,"full_name": string,"id": string,"idle_lock_min": number,"onboarded": boolean,"title": string,"updated_at": string,"week_start": number,"workspace_name": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id": string,"onboarded"?: boolean,"title"?: string,"updated_at"?: string,"week_start"?: number,"workspace_name"?: string
+                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id": string,"idle_lock_min"?: number,"onboarded"?: boolean,"title"?: string,"updated_at"?: string,"week_start"?: number,"workspace_name"?: string
                   }
                   Update: {
-                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id"?: string,"onboarded"?: boolean,"title"?: string,"updated_at"?: string,"week_start"?: number,"workspace_name"?: string
+                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id"?: string,"idle_lock_min"?: number,"onboarded"?: boolean,"title"?: string,"updated_at"?: string,"week_start"?: number,"workspace_name"?: string
                   }
                   Relationships: [
                     

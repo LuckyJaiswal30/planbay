@@ -8,6 +8,8 @@ export const SECURITY_EVENTS = {
   passkey_added: "Added a passkey",
   passkey_removed: "Removed a passkey",
   passkey_signed_in: "Signed in with a passkey",
+  new_device: "Signed in from a new device",
+  locked_idle: "Signed out after being idle",
 } as const;
 
 /** Events the browser may report after it finishes a step with Supabase directly. Everything else is recorded on the server. */
