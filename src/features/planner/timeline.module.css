@@ -24,6 +24,12 @@
   height: 34px;
 }
 
+/* Sticky cells stop at the scroller's padding, so a shadow paints over the strip beside them. */
+.zoom,
+.day {
+  box-shadow: calc(var(--pad) * -1) 0 0 var(--surface);
+}
+
 .zoom {
   position: sticky;
   left: 0;
@@ -232,7 +238,20 @@
   }
 }
 
-@container (max-width: 54px) {
+/* Too narrow for a readable title: show the kind icon alone, centred. The hover card carries the title. */
+@container (max-width: 84px) {
+  .text {
+    display: none;
+  }
+
+  .icon {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+  }
+}
+
+@container (max-width: 8px) {
   .icon {
     display: none;
   }

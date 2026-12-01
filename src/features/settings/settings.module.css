@@ -53,6 +53,22 @@
   border-top: 1px solid var(--line);
 }
 
+.setup {
+  margin-top: 14px;
+}
+
+.copyField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+}
+
+.copyField code {
+  overflow-wrap: anywhere;
+}
+
 .row:first-of-type {
   border-top: 0;
 }
@@ -125,7 +141,7 @@
 
 .events li {
   display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 110px 64px;
   gap: 12px;
   padding: 10px 0;
   border-top: 1px solid var(--line);
@@ -139,6 +155,11 @@
 .events span,
 .events time {
   color: var(--muted);
+}
+
+.events code,
+.events time {
+  text-align: right;
 }
 
 .status {
@@ -155,12 +176,39 @@
   color: var(--ok);
 }
 
+/* On wide screens each card reads as a section: its title and description on the left, its controls on the right. */
+@media (min-width: 1180px) {
+  .body {
+    max-width: 1120px;
+  }
+
+  .body > section {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  .body > section > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  .body > section > header:first-child {
+    grid-row: 1 / span 40;
+    grid-column: 1;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+}
+
 @media (max-width: 640px) {
   .themes {
     grid-template-columns: 1fr;
   }
 
   .events li {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
   }
 }

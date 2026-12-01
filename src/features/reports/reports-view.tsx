@@ -257,7 +257,7 @@ export function ReportsView() {
         <InterruptionsCard weeks={count} className={styles.span5} />
         <Card className={styles.span12} aria-label="Activity">
           <CardHeader title="Activity" sub="Each square is a day: focus hours plus shipped tasks" />
-          <Heatmap weeks={26} />
+          <Heatmap weeks={52} />
         </Card>
       </div>
     </>

@@ -30,6 +30,8 @@ describe("editing", () => {
   it("adds and removes line prefixes", () => {
     expect(prefixLines("a\nb", 0, 3, "- ").text).toBe("- a\n- b");
     expect(prefixLines("- a\n- b", 0, 7, "- ").text).toBe("a\nb");
+    expect(prefixLines("a\n", 2, 2, "- [ ] ")).toEqual({ text: "a\n- [ ] ", start: 8, end: 8 });
+    expect(prefixLines("- x", 3, 3, "- ")).toMatchObject({ text: "x", start: 1 });
   });
 
   it("makes plain previews", () => {

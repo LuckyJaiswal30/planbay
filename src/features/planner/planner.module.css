@@ -1,47 +1,93 @@
+.weekRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+  margin-bottom: var(--gap);
+}
+
+.weekRow > :last-child {
+  margin-left: auto;
+}
+
 .strip {
   display: flex;
+  flex: 1 1 620px;
   align-items: center;
-  gap: 4px;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* One card per day, in the same rounded-tile style as the calendar. */
+.days {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  min-width: 0;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+
+.filters select {
+  height: 30px;
+  margin-left: auto;
+  font-size: 13px;
 }
 
 .weekday {
   display: grid;
-  justify-items: center;
-  gap: 1px;
-  min-width: 46px;
-  padding: 6px 4px 7px;
-  border-radius: var(--radius-md);
+  gap: 2px;
+  min-width: 0;
+  padding: 9px 12px 11px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--ink) 4%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--line);
   color: var(--muted);
+  font-size: 12px;
+  text-align: left;
+  transition: box-shadow var(--fast) var(--ease);
+}
+
+.weekday > span {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.weekday small {
   font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
 }
 
 .weekday b {
+  margin-bottom: 6px;
   color: var(--ink);
-  font-size: 16px;
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
 
 .weekday i {
-  width: 18px;
   height: 3px;
   border-radius: 2px;
-  background: color-mix(in srgb, var(--ink) calc(var(--load) * 100%), var(--line));
+  background: linear-gradient(90deg, var(--ink) calc(var(--load) * 100%), var(--line-strong) 0);
 }
 
 .weekday:hover {
-  background: var(--sunken);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
 }
 
 .weekday[aria-pressed="true"] {
-  background: var(--ink);
-  color: color-mix(in srgb, var(--bg) 70%, transparent);
-}
-
-.weekday[aria-pressed="true"] b {
-  color: var(--bg);
-}
-
-.weekday[aria-pressed="true"] i {
-  background: color-mix(in srgb, var(--bg) calc(30% + var(--load) * 70%), transparent);
+  box-shadow: inset 0 0 0 2px var(--ink);
 }
 
 .legend {
@@ -101,45 +147,6 @@
   display: grid;
   align-content: start;
   gap: var(--gap);
-}
-
-.summary {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
-  gap: 8px;
-  margin-top: 14px;
-}
-
-.summaryDay {
-  display: grid;
-  gap: 3px;
-  padding: 10px 12px;
-  border-radius: var(--radius-lg);
-  background: var(--sunken);
-  text-align: left;
-}
-
-.summaryDay[aria-pressed="true"] {
-  box-shadow: inset 0 0 0 2px var(--ink);
-}
-
-.summaryDay span {
-  display: flex;
-  justify-content: space-between;
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.summaryDay em {
-  color: var(--warn);
-  font-size: 11px;
-  font-style: normal;
-  font-weight: 600;
-}
-
-.summaryDay small {
-  color: var(--muted);
-  font-size: 11.5px;
 }
 
 .agenda {
@@ -276,10 +283,12 @@
 }
 
 .plan b {
+  display: -webkit-box;
   overflow: hidden;
   font-weight: 500;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.35;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .plan small {
@@ -331,6 +340,33 @@
 
   .strip {
     width: 100%;
-    overflow-x: auto;
+  }
+
+  .strip {
+    gap: 2px;
+  }
+
+  .days {
+    gap: 4px;
+  }
+
+  .weekday {
+    justify-items: center;
+    padding: 8px 2px 9px;
+    font-size: 10.5px;
+    text-align: center;
+  }
+
+  .weekday > span {
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .weekday small {
+    display: none;
+  }
+
+  .weekday b {
+    font-size: 16px;
   }
 }

@@ -54,6 +54,7 @@ describe("formatting", () => {
     expect(relativeDay("2026-12-01", "2026-12-01")).toBe("Today");
     expect(relativeDay("2026-12-02", "2026-12-01")).toBe("Tomorrow");
     expect(relativeDay("2026-11-28", "2026-12-01")).toBe("3 days ago");
+    expect(relativeDay("2026-12-08", "2026-12-01")).toBe("In 7 days");
     expect(dueLabel("2026-11-30", false, "2026-12-01")).toBe("1 day late");
     expect(dueLabel("2026-12-04", false, "2026-12-01")).toBe("In 3 days");
     expect(dueLabel(null)).toBe("No date");
@@ -62,7 +63,7 @@ describe("formatting", () => {
   it("says how long ago something happened", () => {
     const now = Date.parse("2026-12-01T12:00:00Z");
     expect(timeAgo("2026-12-01T11:59:30Z", now)).toBe("just now");
-    expect(timeAgo("2026-12-01T11:00:00Z", now)).toBe("1 h ago");
+    expect(timeAgo("2026-12-01T11:00:00Z", now)).toBe("1h ago");
     expect(timeAgo("2026-11-30T12:00:00Z", now)).toBe("yesterday");
   });
 });

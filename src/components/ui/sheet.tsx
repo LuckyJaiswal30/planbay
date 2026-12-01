@@ -21,6 +21,11 @@ type Props = {
  */
 export function Sheet({ title, onClose, children, footer, side, wide, label }: Props) {
   const ref = useRef<HTMLDialogElement>(null);
+  // Fields here save on blur, so blur the focused one first: Escape would otherwise close the sheet with its edit unsaved.
+  const close = () => {
+    (document.activeElement as HTMLElement | null)?.blur();
+    onClose();
+  };
 
   useEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
@@ -41,14 +46,14 @@ export function Sheet({ title, onClose, children, footer, side, wide, label }: P
       aria-label={label ?? (typeof title === "string" ? title : undefined)}
       onCancel={(e) => {
         e.preventDefault();
-        onClose();
+        close();
       }}
-      onClick={(e) => e.target === e.currentTarget && onClose()}
+      onClick={(e) => e.target === e.currentTarget && close()}
     >
       <div className={styles.panel}>
         <header className={styles.head}>
           <div className={styles.title}>{title}</div>
-          <Button icon="x" variant="ghost" aria-label="Close" onClick={onClose} />
+          <Button icon="x" variant="ghost" aria-label="Close" onClick={close} />
         </header>
         <div className={styles.content}>{children}</div>
         {footer && <footer className={styles.foot}>{footer}</footer>}

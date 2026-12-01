@@ -7,6 +7,7 @@ import { Note } from "@/components/ui/layout";
 import { Sheet } from "@/components/ui/sheet";
 import { useWorkspace } from "@/features/workspace/store";
 import { byId, taskKey } from "@/lib/workspace/queries";
+import { withCode } from "./text";
 
 /** Asked after finishing a block on a task: the very next step, shown the next time you work on it. */
 export function ResumePanel({ taskId, onClose }: { taskId: string; onClose: () => void }) {
@@ -36,7 +37,7 @@ export function ResumePanel({ taskId, onClose }: { taskId: string; onClose: () =
           Where did you leave off?
           <br />
           <small>
-            {taskKey(task, ws.projects)}: {task.title}
+            {taskKey(task, ws.projects)}: {withCode(task.title)}
           </small>
         </>
       }

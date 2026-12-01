@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Note } from "@/components/ui/layout";
 import { usePanels } from "@/features/panels/panels";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
 import { addDays, formatDate, formatDuration, formatHours, today } from "@/lib/dates";
 import { focusMinutes } from "@/lib/workspace/blocks";
@@ -76,39 +77,6 @@ export function WeekGoal({ dates }: { dates: string[] }) {
 }
 
 /** Hours planned and done for each day, plus the week. Picking a day selects it everywhere on the page. */
-export function WeekSummary({ dates, selected, onSelect }: { dates: string[]; selected: string; onSelect: (date: string) => void }) {
-  const { ws } = useWorkspace();
-  const capacity = ws.profile.day_end - ws.profile.day_start;
-  const days = dates.map((date) => {
-    const items = blocksOn(ws.blocks, date);
-    const booked = bookedMinutes(items);
-    return { date, booked, done: bookedMinutes(items.filter((b) => b.status === "done")), full: booked > capacity * 0.75 };
-  });
-  const booked = days.reduce((sum, d) => sum + d.booked, 0);
-  const done = days.reduce((sum, d) => sum + d.done, 0);
-  return (
-    <div className={styles.summary} role="group" aria-label="Hours by day">
-      {days.map((d) => (
-        <button key={d.date} type="button" className={styles.summaryDay} aria-pressed={d.date === selected} onClick={() => onSelect(d.date)}>
-          <span>
-            {formatDate(d.date, { weekday: "short" })}
-            {d.full && <em>Full</em>}
-          </span>
-          <b>{d.booked ? formatHours(d.booked) : "Free"}</b>
-          <small>{d.booked ? `${formatHours(d.done)} done` : "Nothing planned"}</small>
-          <Meter value={d.done} max={Math.max(d.booked, 1)} />
-        </button>
-      ))}
-      <div className={styles.summaryDay}>
-        <span>Week</span>
-        <b>{formatHours(booked)}</b>
-        <small>{formatHours(done)} done</small>
-        <Meter value={done} max={Math.max(booked, 1)} />
-      </div>
-    </div>
-  );
-}
-
 /** Open tasks due within a week that have no time set aside yet. */
 export function Unplanned() {
   const { ws } = useWorkspace();
@@ -131,7 +99,7 @@ export function Unplanned() {
           {tasks.map((t) => (
             <li key={t.id}>
               <span>
-                <b>{t.title}</b>
+                <b>{withCode(t.title)}</b>
                 <small>
                   {taskKey(t, ws.projects)}
                   {t.estimate_min ? `, ${formatDuration(planLength(ws, t, factor))} to plan` : ""}

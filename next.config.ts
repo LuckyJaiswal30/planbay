@@ -13,6 +13,7 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   reactCompiler: true,
   poweredByHeader: false,
+  devIndicators: { position: "bottom-right" },
   productionBrowserSourceMaps: false,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];

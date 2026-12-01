@@ -12,6 +12,8 @@ import { INTERRUPT_REASON, type InterruptReason } from "@/lib/workspace/types";
 import styles from "./interruptions.module.css";
 
 /** What interruptions cost over the report's range, why they happen and the hour they happen most. */
+const PATTERN_AFTER = 5;
+
 export function InterruptionsCard({ weeks, className }: { weeks: number; className?: string }) {
   const { ws } = useWorkspace();
   const { open } = usePanels();
@@ -25,7 +27,9 @@ export function InterruptionsCard({ weeks, className }: { weeks: number; classNa
     .sort((a, b) => b.count - a.count);
   const byHour = new Map<number, number>();
   list.forEach((x) => byHour.set(new Date(x.at).getHours(), (byHour.get(new Date(x.at).getHours()) ?? 0) + 1));
-  const peak = [...byHour].sort((a, b) => b[1] - a[1])[0];
+  const busiest = [...byHour].sort((a, b) => b[1] - a[1])[0];
+  // A pattern needs a few data points: one interruption at 19:00 says nothing about 19:00.
+  const peak = list.length >= PATTERN_AFTER && busiest[1] > 1 ? busiest : undefined;
   const hour = (h: number) => `${String(h % 24).padStart(2, "0")}:00`;
 
   return (

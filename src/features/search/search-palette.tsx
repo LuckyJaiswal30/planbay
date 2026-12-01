@@ -8,6 +8,7 @@ import { usePanels, type Panel } from "@/features/panels/panels";
 import { CREATE, useCreate } from "@/features/shell/create";
 import { MORE, NAV } from "@/features/shell/nav";
 import { switchTheme, useTheme } from "@/features/shell/theme";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
 import { addDays, formatDate, formatTime, today } from "@/lib/dates";
 import { rank } from "@/lib/search";
@@ -174,7 +175,7 @@ export function SearchPalette({ onClose }: { onClose: () => void }) {
                   <Icon name={item.icon} size={16} />
                 </span>
                 <span className={styles.label}>
-                  <b>{item.label}</b>
+                  <b>{withCode(item.label)}</b>
                   <small>{item.hint}</small>
                 </span>
                 <Icon name="go" size={15} />

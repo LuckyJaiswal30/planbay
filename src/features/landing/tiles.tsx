@@ -107,7 +107,7 @@ function PlannerDemo() {
             data-dragging={dragging === b.id || undefined}
             style={{ left: pct(b.start_min), width: `calc(${(b.dur_min / span) * 100}% - 3px)` }}
           >
-            {b.title}
+            <span className={styles.blockTitle}>{b.title}</span>
             <span
               className={styles.handle}
               role="slider"
@@ -241,6 +241,7 @@ function GithubBoard() {
   );
 }
 
+const FOCUS_GOAL = 25;
 const WEEKS_OF_FOCUS = [46, 62, 38, 70, 58, 84, 66, 74, 52, 88, 61, 92];
 
 function Focus() {
@@ -264,7 +265,7 @@ function Focus() {
     <Tile size="half" tileRef={ref} title="Know where the week went" body="Focus hours, what shipped and how often you hit your dates, over 6 or 12 weeks.">
       <div aria-hidden="true">
         <b className={styles.big}>{hours.toFixed(1)}h</b>
-        <p>focus this week, 78% of your goal</p>
+        <p>focus this week, {Math.round((hours / FOCUS_GOAL) * 100)}% of your goal</p>
         <div className={styles.bars}>
           {WEEKS_OF_FOCUS.map((h, i) => (
             <i key={i} style={{ "--h": `${h}%` } as CSSProperties} />

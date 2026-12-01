@@ -11,6 +11,7 @@ import { useWorkspace } from "@/features/workspace/store";
 import { formatTime, parseTime } from "@/lib/dates";
 import { centerOf } from "@/lib/motion";
 import type { ThemeChoice } from "@/lib/theme";
+import type { Profile } from "@/lib/workspace/types";
 import styles from "./settings.module.css";
 
 export function ProfileTab() {
@@ -65,16 +66,19 @@ export function ProfileTab() {
   );
 }
 
+const workspaceForm = (p: Profile) => ({
+  name: p.workspace_name,
+  start: formatTime(p.day_start),
+  end: p.day_end === 1440 ? "23:59" : formatTime(p.day_end),
+  week: String(p.week_start),
+  goal: String(p.focus_goal_hours),
+});
+
 export function WorkspaceTab() {
   const { ws, update } = useWorkspace();
-  const p = ws.profile;
-  const [form, setForm] = useState({
-    name: p.workspace_name,
-    start: formatTime(p.day_start),
-    end: p.day_end === 1440 ? "23:59" : formatTime(p.day_end),
-    week: String(p.week_start),
-    goal: String(p.focus_goal_hours),
-  });
+  const saved = workspaceForm(ws.profile);
+  const [form, setForm] = useState(saved);
+  const dirty = (Object.keys(saved) as (keyof typeof saved)[]).some((k) => form[k] !== saved[k]);
   const start = parseTime(form.start);
   const end = form.end === "23:59" ? 1440 : parseTime(form.end);
   const goal = Number(form.goal);
@@ -126,7 +130,10 @@ export function WorkspaceTab() {
           </Field>
         </FieldRow>
         <div className={styles.actions}>
-          <Button type="submit" variant="primary" disabled={!valid}>
+          <Button disabled={!dirty} onClick={() => setForm(saved)}>
+            Discard
+          </Button>
+          <Button type="submit" variant="primary" disabled={!valid || !dirty}>
             Save workspace
           </Button>
         </div>

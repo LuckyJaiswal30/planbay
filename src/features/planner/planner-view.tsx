@@ -7,18 +7,18 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader, PageHeader } from "@/components/ui/card";
 import { pillSelectClass, Segmented } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
-import { Toolbar } from "@/components/ui/layout";
 import { usePanels } from "@/features/panels/panels";
 import { useWorkspace } from "@/features/workspace/store";
 import { useMediaQuery } from "@/hooks/use-media-query";
-import { addDays, formatDate, formatDuration, formatTime, isWeekend, today, weekDays } from "@/lib/dates";
+import { addDays, formatDate, formatDuration, formatHours, formatTime, isWeekend, today, weekDays } from "@/lib/dates";
 import { download, toCsv } from "@/lib/download";
+import { counted } from "@/lib/names";
 import { byId } from "@/lib/workspace/queries";
 import { blocksOn, bookedMinutes } from "@/lib/workspace/schedule";
 import { BLOCK_KIND, BLOCK_STATUS, type Block, type BlockKind } from "@/lib/workspace/types";
 import { Agenda } from "./agenda";
 import styles from "./planner.module.css";
-import { DayNumbers, Unplanned, WeekGoal, WeekSummary } from "./side-cards";
+import { DayNumbers, Unplanned, WeekGoal } from "./side-cards";
 import { Timeline } from "./timeline";
 
 const KINDS = Object.keys(BLOCK_KIND) as BlockKind[];
@@ -72,14 +72,20 @@ export function PlannerView() {
       byId(ws.tasks, b.task_id)?.title,
     ]);
     download(`planbay-week-${week[0]}.csv`, toCsv([["Date", "Start", "End", "Minutes", "Kind", "Status", "Title", "Project", "Task"], ...lines]), "text/csv");
-    notify(`Exported ${rows.length} blocks`);
+    notify(`Exported ${counted(rows.length, "block")}`);
   };
 
   const capacity = ws.profile.day_end - ws.profile.day_start;
+  const weekBlocks = ws.blocks.filter((b) => week.includes(b.date));
+  const weekBooked = bookedMinutes(weekBlocks);
+  const weekDone = bookedMinutes(weekBlocks.filter((b) => b.status === "done"));
 
   return (
     <>
-      <PageHeader title="Planner" sub={`Week of ${formatDate(week[0], { day: "numeric", month: "long" })}. Drag a block to move it and later blocks follow.`}>
+      <PageHeader
+        title="Planner"
+        sub={`Week of ${formatDate(week[0], { day: "numeric", month: "long" })}: ${formatHours(weekBooked)} planned, ${formatHours(weekDone)} done. Drag a block to move it and later blocks follow.`}
+      >
         <Button icon="download" onClick={exportWeek}>
           Export week
         </Button>
@@ -88,31 +94,31 @@ export function PlannerView() {
         </Button>
       </PageHeader>
 
-      <Toolbar
-        end={
-          <Segmented
-            label="View"
-            value={view}
-            onChange={(v) => setParam("view", v === "agenda" ? "agenda" : null)}
-            options={[
-              { value: "timeline", label: "Timeline", icon: "timeline" },
-              { value: "agenda", label: "Agenda", icon: "list" },
-            ]}
-          />
-        }
-      >
+      <div className={styles.weekRow}>
         <div className={styles.strip} role="group" aria-label="Week">
           <Button icon="prev" variant="ghost" aria-label="Previous week" onClick={() => showWeek(addDays(week[0], -7))} />
-          {week.map((d) => (
-            <button key={d} type="button" className={styles.weekday} aria-pressed={d === day} onClick={() => setSelected(d)}>
-              {d === today() ? "Today" : formatDate(d, { weekday: "short" })}
-              <b>{formatDate(d, { day: "numeric" })}</b>
-              <i
-                style={{ ["--load" as string]: Math.min(1, bookedMinutes(blocksOn(ws.blocks, d)) / (capacity * 0.6)) }}
-                aria-label={`${formatDuration(bookedMinutes(blocksOn(ws.blocks, d)))} planned`}
-              />
-            </button>
-          ))}
+          <div className={styles.days}>
+            {week.map((d) => {
+              const booked = bookedMinutes(blocksOn(ws.blocks, d));
+              return (
+                <button
+                  key={d}
+                  type="button"
+                  className={styles.weekday}
+                  aria-pressed={d === day}
+                  aria-label={`${formatDate(d, { weekday: "long", day: "numeric", month: "long" })}, ${booked ? `${formatDuration(booked)} planned` : "nothing planned"}`}
+                  onClick={() => setSelected(d)}
+                >
+                  <span>
+                    {d === today() ? "Today" : formatDate(d, { weekday: "short" })}
+                    {booked > 0 && <small>{formatHours(booked)}</small>}
+                  </span>
+                  <b>{formatDate(d, { day: "numeric" })}</b>
+                  <i style={{ ["--load" as string]: Math.min(1, booked / (capacity * 0.6)) }} />
+                </button>
+              );
+            })}
+          </div>
           <Button icon="next" variant="ghost" aria-label="Next week" onClick={() => showWeek(addDays(week[0], 7))} />
           {!week.includes(today()) && (
             <Button size="sm" onClick={() => showWeek(null)}>
@@ -120,27 +126,37 @@ export function PlannerView() {
             </Button>
           )}
         </div>
-        {KINDS.map((k) => (
-          <Chip key={k} pressed={kinds.includes(k)} onClick={() => setKinds(kinds.includes(k) ? kinds.filter((x) => x !== k) : [...kinds, k])}>
-            <Icon name={k} size={14} />
-            {BLOCK_KIND[k]}
-          </Chip>
-        ))}
-        <select className={pillSelectClass} value={projectId} onChange={(e) => setProjectId(e.target.value)} aria-label="Highlight a project">
-          <option value="">All projects</option>
-          {ws.projects.map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-      </Toolbar>
+        <Segmented
+          label="View"
+          value={view}
+          onChange={(v) => setParam("view", v === "agenda" ? "agenda" : null)}
+          options={[
+            { value: "timeline", label: "Timeline", icon: "timeline" },
+            { value: "agenda", label: "Agenda", icon: "list" },
+          ]}
+        />
+      </div>
 
       <Card aria-label="Week">
+        <div className={styles.filters} role="group" aria-label="Show">
+          {KINDS.map((k) => (
+            <Chip key={k} toggle pressed={kinds.includes(k)} onClick={() => setKinds(kinds.includes(k) ? kinds.filter((x) => x !== k) : [...kinds, k])}>
+              <Icon name={k} size={14} />
+              {BLOCK_KIND[k]}
+            </Chip>
+          ))}
+          <select className={pillSelectClass} value={projectId} onChange={(e) => setProjectId(e.target.value)} aria-label="Highlight a project">
+            <option value="">All projects</option>
+            {ws.projects.map((p) => (
+              <option key={p.id} value={p.id}>
+                {p.name}
+              </option>
+            ))}
+          </select>
+        </div>
         {view === "timeline" ? (
           <>
             <Timeline dates={phone ? [day] : shownDays} dim={(b) => !matches(b)} />
-            <WeekSummary dates={shownDays} selected={day} onSelect={setSelected} />
             <div className={styles.legend}>
               {(["planned", "tentative", "done", "link"] as const).map((s) => (
                 <span key={s}>

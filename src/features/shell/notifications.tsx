@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useSyncExternalStore } from "react";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { Popover } from "@/components/ui/popover";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
 import { timeAgo, today } from "@/lib/dates";
 import { reminders, type Reminder } from "@/lib/workspace/reminders";
@@ -94,7 +95,7 @@ export function Notifications() {
                       <Icon name={ICONS[item.kind]} size={15} />
                     </span>
                     <span>
-                      {item.text}
+                      {withCode(item.text)}
                       <small>{item.at ? timeAgo(item.at) : item.detail}</small>
                     </span>
                   </button>

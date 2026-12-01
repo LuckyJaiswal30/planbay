@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Empty } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { usePanels } from "@/features/panels/panels";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
 import { formatDate, formatHours, formatTime } from "@/lib/dates";
 import { byId, taskKey } from "@/lib/workspace/queries";
@@ -49,7 +50,7 @@ export function Agenda({ dates, show }: { dates: string[]; show: (b: Block) => b
                 </span>
                 <i className={styles.dot} data-kind={b.kind} aria-hidden="true" />
                 <span className={styles.itemText}>
-                  <b>{b.title}</b>
+                  <b>{withCode(b.title)}</b>
                   <small>{[BLOCK_KIND[b.kind], byId(ws.projects, b.project_id)?.name, task && taskKey(task, ws.projects)].filter(Boolean).join(", ")}</small>
                 </span>
                 {live ? <Tag tone="solid">Now</Tag> : b.status !== "planned" ? <Tag>{BLOCK_STATUS[b.status]}</Tag> : <span />}

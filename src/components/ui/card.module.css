@@ -51,7 +51,7 @@
   align-items: flex-end;
   justify-content: space-between;
   gap: 14px 20px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
 }
 
 .page h1 {
@@ -64,6 +64,18 @@
 .page p {
   margin-top: 6px;
   color: var(--muted);
+}
+
+/* The title shares its first line with the floating top bar, so its actions start below that bar. */
+@media (min-width: 901px) {
+  .page > div:first-child {
+    align-self: flex-start;
+    max-width: calc(100% - var(--top-bar-w));
+  }
+
+  .page > .tools {
+    margin-top: var(--below-top-bar);
+  }
 }
 
 .empty {

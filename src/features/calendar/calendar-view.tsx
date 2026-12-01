@@ -9,8 +9,11 @@ import { Segmented } from "@/components/ui/form";
 import { Icon } from "@/components/ui/icon";
 import { Note } from "@/components/ui/layout";
 import { usePanels, type Panel } from "@/features/panels/panels";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
+import { useMediaQuery } from "@/hooks/use-media-query";
 import { addDays, addMonths, dueLabel, formatDate, formatHours, formatTime, monthGrid, startOfMonth, today } from "@/lib/dates";
+import { counted } from "@/lib/names";
 import { taskKey } from "@/lib/workspace/queries";
 import { blocksOn, bookedMinutes } from "@/lib/workspace/schedule";
 import { EVENT_KIND, STAGES, type EventKind } from "@/lib/workspace/types";
@@ -30,7 +33,9 @@ export function CalendarView() {
   const [selected, setSelected] = useState(params.get("day") ?? today());
   const [month, setMonth] = useState(() => startOfMonth(selected));
   const [kinds, setKinds] = useState(KINDS);
-  const [layout, setLayout] = useState<"month" | "list">("month");
+  const phone = useMediaQuery("(max-width: 700px)");
+  const [picked, setLayout] = useState<"month" | "list" | null>(null);
+  const layout = picked ?? (phone ? "list" : "month");
   const now = today();
 
   const items: Item[] = [
@@ -99,24 +104,24 @@ export function CalendarView() {
               </Button>
               <Button icon="next" size="sm" aria-label="Next month" onClick={() => setMonth(addMonths(month, 1))} />
             </div>
-            <div>
-              {KINDS.map((k) => (
-                <Chip key={k} pressed={kinds.includes(k)} onClick={() => setKinds(kinds.includes(k) ? kinds.filter((x) => x !== k) : [...kinds, k])}>
-                  <i className={styles.key} data-kind={k} />
-                  {KIND_NAME[k]}
-                </Chip>
-              ))}
-              <Segmented
-                small
-                label="Layout"
-                value={layout}
-                onChange={setLayout}
-                options={[
-                  { value: "month", label: "Month", icon: "grid" },
-                  { value: "list", label: "List", icon: "list" },
-                ]}
-              />
-            </div>
+            <Segmented
+              small
+              label="Layout"
+              value={layout}
+              onChange={setLayout}
+              options={[
+                { value: "month", label: "Month", icon: "grid" },
+                { value: "list", label: "List", icon: "list" },
+              ]}
+            />
+          </div>
+          <div className={styles.filters} role="group" aria-label="Show">
+            {KINDS.map((k) => (
+              <Chip key={k} toggle pressed={kinds.includes(k)} onClick={() => setKinds(kinds.includes(k) ? kinds.filter((x) => x !== k) : [...kinds, k])}>
+                <i className={styles.key} data-kind={k} />
+                {KIND_NAME[k]}
+              </Chip>
+            ))}
           </div>
 
           {layout === "month" ? (
@@ -140,7 +145,7 @@ export function CalendarView() {
                       data-out={!inMonth(date) || undefined}
                       data-today={date === now || undefined}
                       aria-selected={date === selected}
-                      aria-label={`${formatDate(date, { weekday: "long", day: "numeric", month: "long" })}, ${list.length} items`}
+                      aria-label={`${formatDate(date, { weekday: "long", day: "numeric", month: "long" })}, ${counted(list.length, "item")}`}
                       onClick={() => setSelected(date)}
                       onDoubleClick={() => open({ type: "event", draft: { date } })}
                       onKeyDown={(e) => {
@@ -166,8 +171,10 @@ export function CalendarView() {
                           }}
                         >
                           <i className={styles.key} data-kind={i.kind} />
-                          {i.time !== null && `${formatTime(i.time)} `}
-                          {i.title}
+                          <span>
+                            {i.time !== null && `${formatTime(i.time)} `}
+                            {withCode(i.title)}
+                          </span>
                         </button>
                       ))}
                       {list.length > 3 && <span className={styles.more}>+{list.length - 3} more</span>}
@@ -219,7 +226,7 @@ function ItemList({ items, empty, label }: { items: Item[]; empty: string; label
               <small>{formatDate(i.date, { month: "short" })}</small>
             </span>
             <span className={styles.text}>
-              <b>{i.title}</b>
+              <b>{withCode(i.title)}</b>
               <small>{label(i)}</small>
             </span>
             <i className={styles.key} data-kind={i.kind} />

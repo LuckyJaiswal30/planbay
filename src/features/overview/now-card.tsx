@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { Icon } from "@/components/ui/icon";
 import { usePanels } from "@/features/panels/panels";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
 import { formatClock, formatDate, formatDuration, formatTime, minutesNow, today } from "@/lib/dates";
 import { byId } from "@/lib/workspace/queries";
@@ -28,7 +29,8 @@ export function NowCard({ className }: { className?: string }) {
   const now = useMinute();
   const date = today();
   const day = { start: ws.profile.day_start, end: ws.profile.day_end };
-  const current = blockAt(ws.blocks, date, now);
+  const running = blockAt(ws.blocks, date, now);
+  const current = running?.status === "done" ? undefined : running;
   const upcoming = blocksOn(ws.blocks, date).filter((b) => b.start_min > now && b.status !== "skipped" && b.kind !== "break");
   const headline = current ?? upcoming[0];
   const later = current ? upcoming : upcoming.slice(1);
@@ -73,8 +75,10 @@ export function NowCard({ className }: { className?: string }) {
           <h3>{headline.title}</h3>
           <p className={styles.meta}>
             <Icon name={headline.kind} size={14} />
-            {formatTime(headline.start_min)}–{formatTime(headline.start_min + headline.dur_min)}
-            {project && <span>, {project.name}</span>}
+            <span>
+              {formatTime(headline.start_min)}–{formatTime(headline.start_min + headline.dur_min)}
+              {project && `, ${project.name}`}
+            </span>
           </p>
           {task?.resume_note && task.status !== "done" && (
             <p className={styles.resume}>
@@ -94,12 +98,12 @@ export function NowCard({ className }: { className?: string }) {
             <Button size="sm" onClick={extend}>
               +15 min
             </Button>
-            {current && current.status !== "done" && (
+            {current && (
               <Button size="sm" icon="pause" onClick={() => open({ type: "interrupt" })}>
                 Interrupted
               </Button>
             )}
-            {current && current.status !== "done" ? (
+            {current ? (
               <Button variant="primary" size="sm" icon="check" onClick={finish}>
                 Done
               </Button>
@@ -128,7 +132,7 @@ export function NowCard({ className }: { className?: string }) {
             <button key={b.id} type="button" onClick={() => open({ type: "block", id: b.id })}>
               <time>{formatTime(b.start_min)}</time>
               <span>
-                <b>{b.title}</b>
+                <b>{withCode(b.title)}</b>
                 <small>{byId(ws.projects, b.project_id)?.name ?? formatDuration(b.dur_min)}</small>
               </span>
               <Icon name="next" size={16} />

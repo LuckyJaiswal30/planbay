@@ -39,6 +39,8 @@
   --gap: 16px;
   --pad: 22px;
   --control-h: 38px;
+  --top-bar-w: 400px;
+  --below-top-bar: 56px;
 
   --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
   --spring: cubic-bezier(0.34, 1.45, 0.5, 1);
