@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useEffectEvent, useState } from "react";
 import { Meter } from "@/components/ui/badges";
 import { Button } from "@/components/ui/button";
 import { Card, CardHeader, PageHeader } from "@/components/ui/card";
@@ -17,6 +18,7 @@ import { BLOCK_KIND, STAGES, type BlockKind } from "@/lib/workspace/types";
 import { InterruptionsCard } from "@/features/interruptions/interruptions-card";
 import { EstimatesCard } from "./estimates-card";
 import { Heatmap } from "./heatmap";
+import { useWeeklyReview } from "./use-weekly-review";
 import styles from "./reports.module.css";
 
 type Metric = "focus" | "shipped" | "onTime" | "meetings";
@@ -46,6 +48,17 @@ const METRICS: Record<Metric, { label: string; note: string; format: (v: number)
 
 export function ReportsView() {
   const { ws, notify } = useWorkspace();
+  const writeWeek = useWeeklyReview();
+  const params = useSearchParams();
+  const router = useRouter();
+  const fromReminder = params.get("review") === "1";
+  const openReview = useEffectEvent(() => {
+    router.replace("/reports", { scroll: false });
+    writeWeek();
+  });
+  useEffect(() => {
+    if (fromReminder) openReview();
+  }, [fromReminder]);
   const [metric, setMetric] = useState<Metric>("focus");
   const [weeks, setWeeks] = useState<"6" | "12">("12");
   const count = Number(weeks);
@@ -101,6 +114,9 @@ export function ReportsView() {
       <PageHeader title="Reports" sub="How your time turns into shipped work.">
         <Button icon="download" onClick={exportCsv}>
           Export CSV
+        </Button>
+        <Button variant="primary" icon="doc" onClick={writeWeek}>
+          Write weekly review
         </Button>
       </PageHeader>
       <Toolbar
