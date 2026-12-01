@@ -5,6 +5,9 @@ export const SECURITY_EVENTS = {
   two_step_verified: "Passed the two-step check",
   two_step_added: "Turned on two-step sign-in",
   two_step_removed: "Removed an authenticator",
+  passkey_added: "Added a passkey",
+  passkey_removed: "Removed a passkey",
+  passkey_signed_in: "Signed in with a passkey",
 } as const;
 
 /** Events the browser may report after it finishes a step with Supabase directly. Everything else is recorded on the server. */

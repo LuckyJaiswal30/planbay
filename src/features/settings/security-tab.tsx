@@ -10,6 +10,7 @@ import { browserName, SECURITY_EVENTS, type SecurityEvent } from "@/lib/security
 import { createClient } from "@/lib/supabase/browser";
 import { signOut } from "@/server/actions/auth";
 import styles from "./settings.module.css";
+import { PasskeysCard } from "./passkeys-card";
 import { TwoStepCard } from "./two-step-card";
 
 type LoggedEvent = { id: string; kind: string; ip: string | null; user_agent: string | null; created_at: string };
@@ -18,6 +19,7 @@ export function SecurityTab() {
   return (
     <>
       <TwoStepCard />
+      <PasskeysCard />
       <SessionsCard />
       <Card>
         <CardHeader title="Password" sub="You'll need your current password. New ones are checked against known breaches." />

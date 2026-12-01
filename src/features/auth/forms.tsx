@@ -7,6 +7,7 @@ import { Field, FormMessage } from "@/components/ui/form";
 import { MIN_PASSWORD, passwordStrength } from "@/lib/password";
 import { requestReset, signIn, signUp, updatePassword, type FormState } from "@/server/actions/auth";
 import styles from "./auth.module.css";
+import { PasskeyButton } from "./passkey-button";
 
 function Status({ state }: { state: FormState }) {
   if (state.error) return <FormMessage tone="error">{state.error}</FormMessage>;
@@ -53,16 +54,24 @@ const NOTICES = {
 };
 export type Notice = keyof typeof NOTICES;
 
-export function SignInForm({ next, notice }: { next?: string; notice?: Notice }) {
+export function SignInForm({ next, notice, passkeys }: { next?: string; notice?: Notice; passkeys?: boolean }) {
   const [state, action, pending] = useActionState(signIn, {});
+  const [passkeyError, setPasskeyError] = useState("");
   return (
     <form action={action} className={styles.form}>
       <h1>Welcome back</h1>
       <p className={styles.sub}>Sign in to your workspace.</p>
       {notice && !state.error && <FormMessage tone="success">{NOTICES[notice]}</FormMessage>}
+      {passkeyError && !state.error && <FormMessage tone="error">{passkeyError}</FormMessage>}
+      {passkeys && (
+        <>
+          <PasskeyButton next={next} onError={setPasskeyError} />
+          <p className={styles.or}>or use your email</p>
+        </>
+      )}
       <input type="hidden" name="next" value={next ?? "/"} />
       <Field label="Email">
-        <input name="email" type="email" autoComplete="email" required autoFocus defaultValue={state.values?.email} />
+        <input name="email" type="email" autoComplete={passkeys ? "username webauthn" : "email"} required autoFocus defaultValue={state.values?.email} />
       </Field>
       <Field
         label="Password"
