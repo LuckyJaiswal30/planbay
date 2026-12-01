@@ -4,6 +4,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Segmented, Switch } from "@/components/ui/form";
 import { useWorkspace } from "@/features/workspace/store";
 import type { Profile } from "@/lib/workspace/types";
+import { GithubCard } from "./github-card";
 import styles from "./settings.module.css";
 
 const ROLLOVER_SAID: Record<Profile["rollover"], string> = {
@@ -60,6 +61,7 @@ export function AutomationTab() {
           hint="Shows in notifications from Friday at 14:00 until you write it. Reports → Write weekly review works any time."
         />
       </Card>
+      <GithubCard />
     </>
   );
 }
