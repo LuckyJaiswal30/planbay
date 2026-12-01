@@ -19,6 +19,7 @@ const empty = (): Workspace => ({
     vault_salt: null,
     vault_check: null,
     rollover: "ask",
+    review_reminder: true,
   },
   projects: [],
   tasks: [],

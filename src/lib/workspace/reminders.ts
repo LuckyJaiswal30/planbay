@@ -1,8 +1,17 @@
 import { today as todayIso } from "@/lib/dates";
 import { taskKey } from "./queries";
+import { reviewDue, reviewTitle } from "./review";
 import type { Workspace } from "./types";
 
-export type Reminder = { id: string; kind: "late" | "today" | "event" | "person" | "activity"; text: string; detail: string; href: string; at?: string; unread: boolean };
+export type Reminder = {
+  id: string;
+  kind: "late" | "today" | "event" | "person" | "review" | "activity";
+  text: string;
+  detail: string;
+  href: string;
+  at?: string;
+  unread: boolean;
+};
 
 /**
  * What the bell shows: late and due tasks, today's events, people to follow up with, and the latest
@@ -33,6 +42,15 @@ export function reminders(ws: Workspace, dismissed: Set<string>, today = todayIs
     .forEach((p) =>
       add({ id: `person:${p.id}:${today}`, kind: "person", text: `Follow up with ${p.name}`, detail: p.company || p.role || "People", href: `/people?open=${p.id}` }),
     );
+  const week = ws.profile?.review_reminder ? reviewDue(ws) : null;
+  if (week)
+    add({
+      id: `review:${week}:${today}`,
+      kind: "review",
+      text: "Your weekly review is ready to write",
+      detail: reviewTitle(week).replace("Review: ", ""),
+      href: "/reports?review=1",
+    });
   ws.activity.slice(0, 12).forEach((a) => out.push({ id: `activity:${a.id}`, kind: "activity", text: a.text, detail: "", href: a.href ?? "/", at: a.created_at, unread: !a.read }));
   return out;
 }

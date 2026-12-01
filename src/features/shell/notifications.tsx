@@ -42,7 +42,7 @@ function useDismissed() {
   return { dismissed: new Set(raw.split("|").filter(Boolean)), dismiss };
 }
 
-const ICONS: Record<Reminder["kind"], IconName> = { late: "flag", today: "clock", event: "calendar", person: "people", activity: "spark" };
+const ICONS: Record<Reminder["kind"], IconName> = { late: "flag", today: "clock", event: "calendar", person: "people", review: "doc", activity: "spark" };
 
 export function Notifications() {
   const { ws, update } = useWorkspace();

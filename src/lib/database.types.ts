@@ -233,14 +233,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "created_at": string,"day_end": number,"day_start": number,"density": string,"focus_goal_hours": number,"full_name": string,"id": string,"idle_lock_min": number,"onboarded": boolean,"rollover": string,"storage_quota": number,"title": string,"updated_at": string,"vault_check": string | null,"vault_salt": string | null,"week_start": number,"workspace_name": string
+                    "created_at": string,"day_end": number,"day_start": number,"density": string,"focus_goal_hours": number,"full_name": string,"id": string,"idle_lock_min": number,"onboarded": boolean,"review_reminder": boolean,"rollover": string,"storage_quota": number,"title": string,"updated_at": string,"vault_check": string | null,"vault_salt": string | null,"week_start": number,"workspace_name": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id": string,"idle_lock_min"?: number,"onboarded"?: boolean,"rollover"?: string,"storage_quota"?: number,"title"?: string,"updated_at"?: string,"vault_check"?: string | null,"vault_salt"?: string | null,"week_start"?: number,"workspace_name"?: string
+                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id": string,"idle_lock_min"?: number,"onboarded"?: boolean,"review_reminder"?: boolean,"rollover"?: string,"storage_quota"?: number,"title"?: string,"updated_at"?: string,"vault_check"?: string | null,"vault_salt"?: string | null,"week_start"?: number,"workspace_name"?: string
                   }
                   Update: {
-                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id"?: string,"idle_lock_min"?: number,"onboarded"?: boolean,"rollover"?: string,"storage_quota"?: number,"title"?: string,"updated_at"?: string,"vault_check"?: string | null,"vault_salt"?: string | null,"week_start"?: number,"workspace_name"?: string
+                    "created_at"?: string,"day_end"?: number,"day_start"?: number,"density"?: string,"focus_goal_hours"?: number,"full_name"?: string,"id"?: string,"idle_lock_min"?: number,"onboarded"?: boolean,"review_reminder"?: boolean,"rollover"?: string,"storage_quota"?: number,"title"?: string,"updated_at"?: string,"vault_check"?: string | null,"vault_salt"?: string | null,"week_start"?: number,"workspace_name"?: string
                   }
                   Relationships: [
                     

@@ -139,6 +139,7 @@ export const profileSchema = z
       .nullable(),
     vault_check: z.string().min(40).max(200).nullable(),
     rollover: z.enum(["ask", "auto", "off"]),
+    review_reminder: z.boolean(),
   })
   .refine((p) => p.day_end > p.day_start, "The day has to end after it starts.");
 
