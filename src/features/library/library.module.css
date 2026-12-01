@@ -41,6 +41,10 @@
   gap: 12px;
 }
 
+.list > label {
+  width: 100%;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -304,7 +308,7 @@
 
 .fileName > span:last-child {
   display: grid;
-  min-width: 0;
+  min-width: 110px;
 }
 
 .fileName b {
@@ -351,11 +355,11 @@
   margin-bottom: 14px;
   overflow: hidden;
   border-radius: 999px;
-  background: var(--sunken);
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .storage i {
-  background: var(--ink);
+  background: currentColor;
 }
 
 .storageList li {
@@ -367,6 +371,6 @@
 
 @media (max-width: 1000px) {
   .files {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

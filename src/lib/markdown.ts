@@ -98,6 +98,10 @@ export function prefixLines(text: string, start: number, end: number, prefix: st
   const selected = text.slice(from, end).split("\n");
   const remove = selected.every((l) => l.startsWith(prefix));
   const next = selected.map((l) => (remove ? l.slice(prefix.length) : prefix + l)).join("\n");
+  if (start === end) {
+    const caret = Math.max(from, start + (remove ? -prefix.length : prefix.length));
+    return { text: text.slice(0, from) + next + text.slice(end), start: caret, end: caret };
+  }
   return { text: text.slice(0, from) + next + text.slice(end), start: from, end: from + next.length };
 }
 

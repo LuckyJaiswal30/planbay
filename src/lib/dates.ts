@@ -71,9 +71,7 @@ export function relativeDay(date: IsoDate, base = today()) {
   if (diff === 0) return "Today";
   if (diff === 1) return "Tomorrow";
   if (diff === -1) return "Yesterday";
-  if (diff < 0) return `${-diff} days ago`;
-  if (diff < 7) return formatDate(date, { weekday: "long" });
-  return shortDate(date);
+  return diff < 0 ? `${-diff} days ago` : `In ${diff} days`;
 }
 
 export function dueLabel(date: IsoDate | null, done = false, base = today()) {
@@ -91,7 +89,7 @@ export function timeAgo(stamp: string, now = Date.now()) {
   const s = Math.max(0, (now - new Date(stamp).getTime()) / 1000);
   if (s < 60) return "just now";
   if (s < 3600) return `${Math.floor(s / 60)} min ago`;
-  if (s < 86_400) return `${Math.floor(s / 3600)} h ago`;
+  if (s < 86_400) return `${Math.floor(s / 3600)}h ago`;
   const d = Math.floor(s / 86_400);
   return d === 1 ? "yesterday" : `${d} days ago`;
 }

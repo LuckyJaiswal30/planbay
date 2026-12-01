@@ -8,10 +8,12 @@ import { Row, SectionLabel } from "@/components/ui/layout";
 import { Sheet } from "@/components/ui/sheet";
 import { Missing, usePanels } from "@/features/panels/panels";
 import { useEditable } from "@/features/panels/use-editable";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
-import { addDays, formatDate, formatDuration, formatTime, parseTime, today } from "@/lib/dates";
+import { addDays, formatDate, formatDuration, formatTime, minutesNow, parseTime, today } from "@/lib/dates";
 import { newBlock } from "@/lib/workspace/blocks";
 import { byId } from "@/lib/workspace/queries";
+import { nextFreeSlot } from "@/lib/workspace/rollover";
 import { settle } from "@/lib/workspace/schedule";
 import { BLOCK_KIND, BLOCK_STATUS, type Block, type BlockKind, type BlockStatus } from "@/lib/workspace/types";
 import styles from "./planner.module.css";
@@ -24,7 +26,12 @@ export function BlockPanel({ id, draft, onClose }: { id?: string; draft?: Partia
   const { ws, update } = useWorkspace();
   const { open } = usePanels();
   const day = { start: ws.profile.day_start, end: ws.profile.day_end };
-  const { value: b, set, isNew, missing } = useEditable("blocks", id, () => newBlock({ date: today(), ...draft }, day));
+  /** A new block starts in the first free time unless the draft says when. */
+  const fresh = () => {
+    const slot = draft?.start_min === undefined ? nextFreeSlot(ws.blocks, draft?.dur_min ?? 60, draft?.date ?? today(), { today: today(), now: minutesNow(), ...day }) : null;
+    return newBlock({ date: today(), ...draft, ...slot }, day);
+  };
+  const { value: b, set, isNew, missing } = useEditable("blocks", id, fresh);
 
   if (missing)
     return (
@@ -217,7 +224,7 @@ export function BlockPanel({ id, draft, onClose }: { id?: string; draft?: Partia
             options={Object.entries(BLOCK_STATUS).map(([value, label]) => ({ value: value as BlockStatus, label }))}
           />
           {task && task.status !== "done" && (
-            <Field label="Where you left off" hint={`Saved on ${task.title}, and shown the next time you work on it`}>
+            <Field label="Where you left off" hint={<>Saved on {withCode(task.title)}, and shown the next time you work on it</>}>
               <CommitTextarea
                 value={task.resume_note}
                 onCommit={(v) =>

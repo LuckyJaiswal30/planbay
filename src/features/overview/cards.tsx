@@ -8,10 +8,12 @@ import { Sparkline } from "@/components/ui/charts";
 import { Icon } from "@/components/ui/icon";
 import { CheckButton, Note } from "@/components/ui/layout";
 import { usePanels, type Panel } from "@/features/panels/panels";
+import { useNow } from "@/features/planner/use-now";
 import { withCode } from "@/features/tasks/text";
 import { useMoveTask } from "@/features/tasks/use-move-task";
 import { useWorkspace } from "@/features/workspace/store";
 import { addDays, daysBetween, dueLabel, formatDate, formatHours, formatTime, today, weekDays } from "@/lib/dates";
+import { lowerFirst } from "@/lib/names";
 import { focusMinutes } from "@/lib/workspace/blocks";
 import { byId, doneOn, isOverdue, openTasks, taskKey } from "@/lib/workspace/queries";
 import { averageProgress } from "@/lib/workspace/stats";
@@ -34,44 +36,49 @@ export function WeekNumbers({ className }: { className?: string }) {
         <span className={styles.label}>
           <Icon name="focus" size={16} /> Focus this week
         </span>
-        <div className={styles.split}>
-          <p className={styles.value}>
-            {formatHours(done)}
-            <small> of {ws.profile.focus_goal_hours}h</small>
+        <div className={styles.cellBody}>
+          <div className={styles.split}>
+            <p className={styles.value}>
+              {formatHours(done)}
+              <small> of {ws.profile.focus_goal_hours}h</small>
+            </p>
+            <Sparkline values={week.map((d) => focusMinutes(ws.blocks, { dates: [d] }))} />
+          </div>
+          <Meter value={done} max={goal} />
+          <p className={styles.note}>
+            {Math.round((done / goal) * 100)}% of your goal, {formatHours(focusMinutes(ws.blocks, { dates: week }))} planned
           </p>
-          <Sparkline values={week.map((d) => focusMinutes(ws.blocks, { dates: [d] }))} />
         </div>
-        <Meter value={done} max={goal} />
-        <p className={styles.note}>
-          {Math.round((done / goal) * 100)}% of your goal, {formatHours(focusMinutes(ws.blocks, { dates: week }))} planned
-        </p>
       </div>
       <div className={styles.cell}>
         <span className={styles.label}>
           <Icon name="tasks" size={16} /> Open tasks
         </span>
-        <p className={styles.value}>{open.length}</p>
-        <div className={styles.facts}>
-          <Tag>{ws.tasks.filter((t) => t.status === "review").length} in review</Tag>
-          <Tag tone={late ? "bad" : undefined}>{late} late</Tag>
+        <div className={styles.cellBody}>
+          <p className={styles.value}>{open.length}</p>
+          <div className={styles.facts}>
+            <Tag>{ws.tasks.filter((t) => t.status === "review").length} in review</Tag>
+            <Tag tone={late ? "bad" : undefined}>{late} late</Tag>
+          </div>
         </div>
       </div>
       <div className={styles.cell}>
         <span className={styles.label}>
           <Icon name="check" size={16} /> Shipped
         </span>
-        <p className={styles.value}>{shipped(week)}</p>
-        <p className={styles.note}>
-          {change >= 0 ? "+" : ""}
-          {change} on last week
-        </p>
+        <div className={styles.cellBody}>
+          <p className={styles.value}>{shipped(week)}</p>
+          <p className={styles.note}>{change === 0 ? "Same as last week" : change > 0 ? `${change} more than last week` : `${-change} fewer than last week`}</p>
+        </div>
       </div>
       <div className={styles.cell}>
         <span className={styles.label}>
           <Icon name="projects" size={16} /> Active projects
         </span>
-        <p className={styles.value}>{ws.projects.filter((p) => p.status === "active").length}</p>
-        <p className={styles.note}>{Math.round(averageProgress(ws.projects))}% average progress</p>
+        <div className={styles.cellBody}>
+          <p className={styles.value}>{ws.projects.filter((p) => p.status === "active").length}</p>
+          <p className={styles.note}>{Math.round(averageProgress(ws.projects))}% average progress</p>
+        </div>
       </div>
     </Card>
   );
@@ -81,7 +88,7 @@ export function ProjectProgress({ className }: { className?: string }) {
   const { ws } = useWorkspace();
   const active = ws.projects.filter((p) => p.status === "active").sort((a, b) => b.progress - a.progress);
   return (
-    <Card className={className} aria-labelledby="progress-title">
+    <Card className={`${styles.column} ${className}`} aria-labelledby="progress-title">
       <CardHeader id="progress-title" title="Project progress" sub="Average across active projects" />
       <p className={styles.big}>
         {averageProgress(ws.projects).toFixed(1)}
@@ -153,13 +160,13 @@ export function PinnedNote({ className }: { className?: string }) {
   const { ws } = useWorkspace();
   const note = ws.notes.toSorted((a, b) => Number(b.pinned) - Number(a.pinned) || (b.updated_at ?? b.created_at).localeCompare(a.updated_at ?? a.created_at))[0];
   return (
-    <Card dark className={className} aria-labelledby="note-title">
+    <Card dark className={`${styles.column} ${className}`} aria-labelledby="note-title">
       <CardHeader id="note-title" title={note?.pinned ? "Pinned note" : "Latest note"} sub={note ? (byId(ws.projects, note.project_id)?.name ?? "Library") : "Library"} />
       {note ? (
         <>
           <h3 className={styles.pinnedTitle}>{note.title || "Untitled"}</h3>
           <p className={styles.pinnedBody}>{note.body.slice(0, 300)}</p>
-          <Link className={buttonClass({ size: "sm" })} href={`/library?note=${note.id}`}>
+          <Link className={`${buttonClass({ size: "sm" })} ${styles.end}`} href={`/library?note=${note.id}`}>
             Open note <Icon name="go" size={14} />
           </Link>
         </>
@@ -173,17 +180,24 @@ export function PinnedNote({ className }: { className?: string }) {
 export function ComingUp({ className }: { className?: string }) {
   const { ws } = useWorkspace();
   const { open } = usePanels();
-  const date = today();
+  const { date, minute } = useNow();
   const items = [
     ...ws.events
-      .filter((e) => e.date >= date)
-      .map((e) => ({ id: e.id, date: e.date, title: e.title, detail: e.start_min === null ? "All day" : formatTime(e.start_min), panel: { type: "event", id: e.id } as Panel })),
+      .filter((e) => e.date > date || (e.date === date && (e.start_min === null || e.start_min >= minute)))
+      .map((e) => ({
+        id: e.id,
+        date: e.date,
+        at: e.start_min ?? -1,
+        title: e.title,
+        detail: e.start_min === null ? "All day" : formatTime(e.start_min),
+        panel: { type: "event", id: e.id } as Panel,
+      })),
     ...ws.projects
       .filter((p) => p.due && p.due >= date && p.status !== "shipped")
-      .map((p) => ({ id: p.id, date: p.due!, title: `${p.name} target`, detail: STAGES[p.stage], panel: { type: "project", id: p.id } as Panel })),
+      .map((p) => ({ id: p.id, date: p.due!, at: -1, title: `${p.name} target`, detail: STAGES[p.stage], panel: { type: "project", id: p.id } as Panel })),
   ]
     .filter((i) => daysBetween(date, i.date) <= 21)
-    .sort((a, b) => a.date.localeCompare(b.date))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.at - b.at)
     .slice(0, 5);
   return (
     <Card className={className} aria-labelledby="soon-title">
@@ -202,9 +216,9 @@ export function ComingUp({ className }: { className?: string }) {
                   <small>{formatDate(i.date, { month: "short" })}</small>
                 </span>
                 <span>
-                  <b>{i.title}</b>
+                  <b>{withCode(i.title)}</b>
                   <small>
-                    {i.detail}, {dueLabel(i.date).toLowerCase()}
+                    {i.detail}, {lowerFirst(dueLabel(i.date))}
                   </small>
                 </span>
               </button>

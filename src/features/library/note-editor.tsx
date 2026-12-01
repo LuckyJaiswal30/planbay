@@ -187,7 +187,7 @@ export function NoteEditor({ note, onDeleted }: { note: Note; onDeleted: () => v
           ))}
         </select>
         <div>
-          <TagInput label="Tags" value={note.tags} onChange={(tags) => save({ tags })} placeholder="ideas, research" />
+          <TagInput label="Tags" hideLabel value={note.tags} onChange={(tags) => save({ tags })} placeholder="Add tags" />
         </div>
         <small>
           {words} words, edited {timeAgo(note.updated_at ?? note.created_at)}

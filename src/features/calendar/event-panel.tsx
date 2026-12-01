@@ -9,6 +9,7 @@ import { Missing } from "@/features/panels/panels";
 import { useEditable } from "@/features/panels/use-editable";
 import { useWorkspace } from "@/features/workspace/store";
 import { formatDate, formatTime, parseTime, relativeDay, today } from "@/lib/dates";
+import { lowerFirst } from "@/lib/names";
 import { EVENT_KIND, type CalEvent, type EventKind } from "@/lib/workspace/types";
 import styles from "./calendar.module.css";
 
@@ -69,7 +70,7 @@ export function EventPanel({ id, draft, onClose }: { id?: string; draft?: Partia
           {isNew ? "New event" : e.title}
           <br />
           <small>
-            {formatDate(e.date, { weekday: "long", day: "numeric", month: "long" })}, {relativeDay(e.date).toLowerCase()}
+            {formatDate(e.date, { weekday: "long", day: "numeric", month: "long" })}, {lowerFirst(relativeDay(e.date))}
           </small>
         </>
       }

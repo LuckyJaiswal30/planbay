@@ -10,7 +10,9 @@ import { Toolbar } from "@/components/ui/layout";
 import { useOpenFromUrl, usePanels } from "@/features/panels/panels";
 import { useWorkspace } from "@/features/workspace/store";
 import { dueLabel, formatHours, today } from "@/lib/dates";
+import { cx } from "@/lib/cx";
 import { download, toCsv } from "@/lib/download";
+import { counted } from "@/lib/names";
 import { projectStats } from "@/lib/workspace/projects";
 import { PROJECT_STATUS, STAGES, type Project, type ProjectStatus } from "@/lib/workspace/types";
 import styles from "./projects.module.css";
@@ -50,7 +52,7 @@ export function ProjectsView() {
       toCsv([["Key", "Name", "Status", "Stage", "Progress", "Target", "Open tasks", "Done tasks", "Focus hours", "Tags"], ...rows]),
       "text/csv",
     );
-    notify(`Exported ${ws.projects.length} projects`);
+    notify(`Exported ${counted(ws.projects.length, "project")}`);
   };
 
   return (
@@ -155,7 +157,7 @@ function ProjectCard({ project: p, dark }: { project: Project; dark: boolean }) 
               <Icon name="external" size={15} />
             </a>
           )}
-          <span className={late ? styles.late : undefined}>
+          <span className={cx(styles.due, late && styles.late)}>
             <Icon name="flag" size={13} /> {p.due ? dueLabel(p.due) : "No target"}
           </span>
         </span>

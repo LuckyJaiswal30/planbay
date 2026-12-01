@@ -4,6 +4,7 @@ import { Card, CardHeader } from "@/components/ui/card";
 import { Note, Table } from "@/components/ui/layout";
 import { useWorkspace } from "@/features/workspace/store";
 import { formatDuration } from "@/lib/dates";
+import { counted } from "@/lib/names";
 import { CALIBRATION_WEEKS, calibration, describeFactor } from "@/lib/workspace/insights";
 import { taskKey } from "@/lib/workspace/queries";
 import styles from "./reports.module.css";
@@ -25,7 +26,8 @@ export function EstimatesCard({ className }: { className?: string }) {
         <>
           <p className={styles.value}>{factor}×</p>
           <Note>
-            <b>{describeFactor(factor)}.</b> {Math.round(close * 100)}% of {samples.length} tasks landed within 20% of the estimate. New blocks for tasks use this length.
+            <b>{describeFactor(factor)}.</b> {Math.round(close * 100)}% of {counted(samples.length, "task")} landed within 20% of the estimate. New blocks for tasks use this
+            length.
           </Note>
           <Table>
             <thead>

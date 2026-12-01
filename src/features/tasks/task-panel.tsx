@@ -9,6 +9,7 @@ import { Missing, usePanels } from "@/features/panels/panels";
 import { useEditable } from "@/features/panels/use-editable";
 import { useWorkspace } from "@/features/workspace/store";
 import { addDays, dueLabel, formatDate, formatDuration, formatTime, timeAgo, today } from "@/lib/dates";
+import { lowerFirst } from "@/lib/names";
 import { adjusted, calibration, describeFactor, loggedMinutes, planLength } from "@/lib/workspace/insights";
 import { byId, newTask, taskKey } from "@/lib/workspace/queries";
 import { BLOCK_STATUS, PRIORITY, TASK_STATUS, TASK_STATUSES, type Priority, type Task } from "@/lib/workspace/types";
@@ -90,12 +91,14 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
             <Button icon="trash" variant="danger" onClick={remove}>
               Delete
             </Button>
-            <Button
-              icon="planner"
-              onClick={() => open({ type: "block", draft: { title: task.title, task_id: task.id, project_id: task.project_id, dur_min: planLength(ws, task, factor) } })}
-            >
-              Plan time for it
-            </Button>
+            {task.status !== "done" && (
+              <Button
+                icon="planner"
+                onClick={() => open({ type: "block", draft: { title: task.title, task_id: task.id, project_id: task.project_id, dur_min: planLength(ws, task, factor) } })}
+              >
+                Plan time for it
+              </Button>
+            )}
           </>
         )
       }
@@ -132,7 +135,9 @@ export function TaskPanel({ id, draft, onClose }: { id?: string; draft?: Partial
           items={[
             [
               "Due",
-              task.due ? `${formatDate(task.due, { weekday: "short", day: "numeric", month: "short" })} (${dueLabel(task.due, task.status === "done").toLowerCase()})` : "No date",
+              task.due
+                ? formatDate(task.due, { weekday: "short", day: "numeric", month: "short" }) + (task.status === "done" ? "" : ` (${lowerFirst(dueLabel(task.due))})`)
+                : "No date",
             ],
             [
               "Priority",

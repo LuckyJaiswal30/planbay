@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useActionState, useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonClass } from "@/components/ui/button";
 import { Field, FormMessage } from "@/components/ui/form";
+import { cx } from "@/lib/cx";
 import type { OAuthProvider } from "@/lib/oauth";
 import { MIN_PASSWORD, passwordStrength } from "@/lib/password";
 import { requestReset, signIn, signUp, updatePassword, type FormState } from "@/server/actions/auth";
@@ -15,6 +16,19 @@ function Status({ state }: { state: FormState }) {
   if (state.error) return <FormMessage tone="error">{state.error}</FormMessage>;
   if (state.message) return <FormMessage tone="success">{state.message}</FormMessage>;
   return null;
+}
+
+/** Replaces a form once its email has been sent, so it can't be sent twice by accident. */
+function Sent({ message }: { message: string }) {
+  return (
+    <div className={styles.form} role="status">
+      <h1>Check your inbox</h1>
+      <p className={styles.sub}>{message} The link works for an hour. If it hasn&apos;t arrived in a few minutes, look in your spam folder.</p>
+      <Link href="/login" className={buttonClass({ size: "lg" })}>
+        Back to sign in
+      </Link>
+    </div>
+  );
 }
 
 function NewPasswordInput({ name = "password", label = "Password", autoFocus }: { name?: string; label?: string; autoFocus?: boolean }) {
@@ -101,6 +115,7 @@ export function SignInForm({ next, notice, error, providers = [], passkeys }: { 
 
 export function SignUpForm({ providers = [] }: Methods) {
   const [state, action, pending] = useActionState(signUp, {});
+  if (state.message) return <Sent message={state.message} />;
   return (
     <form action={action} className={styles.form}>
       <h1>Create your workspace</h1>
@@ -134,6 +149,7 @@ export function SignUpForm({ providers = [] }: Methods) {
 
 export function ForgotPasswordForm() {
   const [state, action, pending] = useActionState(requestReset, {});
+  if (state.message) return <Sent message={state.message} />;
   return (
     <form action={action} className={styles.form}>
       <h1>Reset your password</h1>
@@ -156,7 +172,7 @@ export function ForgotPasswordForm() {
 export function NewPasswordForm({ inSettings }: { inSettings?: boolean }) {
   const [state, action, pending] = useActionState(updatePassword, {});
   return (
-    <form action={action} className={styles.form}>
+    <form action={action} className={cx(styles.form, inSettings && styles.settingsForm)}>
       {inSettings ? (
         <>
           <input type="hidden" name="from" value="settings" />

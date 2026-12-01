@@ -137,14 +137,18 @@ export default async function LandingPage() {
           </div>
         </section>
 
-        <section id="faq" className={styles.section} aria-labelledby="faq-title">
+        <section id="faq" className={`${styles.section} ${styles.faqLayout}`} aria-labelledby="faq-title">
           <div className={styles.head} data-reveal>
             <h2 id="faq-title">Questions, answered</h2>
-            {contact && (
-              <p>
-                Something else? Write to <a href={`mailto:${contact}`}>{contact}</a>.
-              </p>
-            )}
+            <p>
+              What it costs, who it&apos;s for and how your data is kept.
+              {contact && (
+                <>
+                  {" "}
+                  Something else? Write to <a href={`mailto:${contact}`}>{contact}</a>.
+                </>
+              )}
+            </p>
           </div>
           <div className={styles.faq}>
             {FAQ.map(([question, answer]) => (

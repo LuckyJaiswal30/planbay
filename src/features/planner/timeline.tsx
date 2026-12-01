@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useId, useRef, useState, type KeyboardEvent,
 import { createPortal } from "react-dom";
 import { Icon } from "@/components/ui/icon";
 import { usePanels } from "@/features/panels/panels";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
 import { formatDate, formatDuration, formatTime } from "@/lib/dates";
 import { byId } from "@/lib/workspace/queries";
@@ -196,6 +197,7 @@ export function Timeline({ dates, dim, label = "Week" }: { dates: string[]; dim?
   const hours = [];
   const every = span > 12 * 60 ? 2 : 1;
   for (let h = Math.ceil(dayStart / 60); h * 60 < dayEnd; h++) if (h * 60 > dayStart && h % every === 0) hours.push(h);
+  const showNow = dates.includes(now.date) && nowVisible;
   const zoomStep = (dir: 1 | -1) => setZoom((z) => ZOOMS[Math.max(0, Math.min(ZOOMS.length - 1, ZOOMS.indexOf(z) + dir))]);
 
   return (
@@ -215,11 +217,11 @@ export function Timeline({ dates, dim, label = "Week" }: { dates: string[]; dim?
           </div>
           <div className={styles.hours} aria-hidden="true">
             {hours.map((h) => (
-              <span key={h} style={{ left: `${pct(h * 60)}%` }}>
+              <span key={h} style={{ left: `${pct(h * 60)}%` }} hidden={showNow && Math.abs(h * 60 - now.minute) < 30 / zoom}>
                 {formatTime(h * 60)}
               </span>
             ))}
-            {dates.includes(now.date) && nowVisible && (
+            {showNow && (
               <span className={styles.nowLabel} style={{ left: `${pct(now.minute)}%` }}>
                 {formatTime(now.minute)}
               </span>
@@ -290,7 +292,7 @@ export function Timeline({ dates, dim, label = "Week" }: { dates: string[]; dim?
                         <Icon name={b.status === "done" ? "check" : b.kind} size={14} />
                       </span>
                       <span className={styles.text}>
-                        <b>{b.title}</b>
+                        <b>{withCode(b.title)}</b>
                         {count === 1 && (
                           <small>
                             {formatTime(start)}–{formatTime(start + dur)}

@@ -81,7 +81,19 @@ export function Segmented<T extends string>({
   );
 }
 
-export function TagInput({ value, onChange, label, placeholder }: { value: string[]; onChange: (tags: string[]) => void; label: string; placeholder?: string }) {
+export function TagInput({
+  value,
+  onChange,
+  label,
+  placeholder,
+  hideLabel,
+}: {
+  value: string[];
+  onChange: (tags: string[]) => void;
+  label: string;
+  placeholder?: string;
+  hideLabel?: boolean;
+}) {
   const [text, setText] = useState("");
   const add = () => {
     const tag = text.trim().replace(/,$/, "");
@@ -90,7 +102,7 @@ export function TagInput({ value, onChange, label, placeholder }: { value: strin
   };
   return (
     <div className={styles.field}>
-      <span className={styles.label}>{label}</span>
+      <span className={hideLabel ? "sr-only" : styles.label}>{label}</span>
       <div className={styles.tags}>
         {value.map((tag) => (
           <Tag key={tag} onRemove={() => onChange(value.filter((t) => t !== tag))}>

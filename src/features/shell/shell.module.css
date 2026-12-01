@@ -4,6 +4,28 @@
   --content-left: calc(var(--rail-w) + var(--rail-gap) * 2);
 }
 
+/*
+ * On desktop the top bar floats instead of taking a row. The dock's logo, the top bar and each page title
+ * share one centre line, 51px down: the bar starts level with the logo and the title is centred on it.
+ */
+@media (min-width: 901px) {
+  .root .top {
+    position: fixed;
+    right: 0;
+    left: 0;
+    margin-left: var(--content-left);
+    padding-top: calc(var(--rail-gap) + 12px);
+  }
+
+  .root .main {
+    padding-top: 32px;
+  }
+
+  .root .skeleton {
+    padding-top: 32px;
+  }
+}
+
 .skip {
   position: fixed;
   top: -60px;
@@ -56,7 +78,8 @@
 
 .rail ul {
   display: grid;
-  justify-items: center;
+  grid-template-columns: 62px;
+  justify-content: center;
   gap: 2px;
 }
 
@@ -309,6 +332,28 @@
   }
 }
 
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 13.5px;
+}
+
+.keys {
+  display: inline-flex;
+  gap: 3px;
+  margin-left: 6px;
+}
+
+.search:hover {
+  background: var(--sunken);
+  color: var(--ink);
+}
+
 @media (max-width: 900px) {
   .root {
     --content-left: 0px;
@@ -373,25 +418,14 @@
   }
 }
 
-.search {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 38px;
-  padding: 0 8px 0 14px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-size: 13.5px;
-}
-
-.search:hover {
-  background: var(--sunken);
-  color: var(--ink);
-}
-
 .iconButton .count {
-  top: 2px;
-  right: 2px;
+  top: 3px;
+  right: auto;
+  left: 20px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  font-size: 9.5px;
 }
 
 .notices {

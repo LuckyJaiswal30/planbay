@@ -5,8 +5,8 @@
 }
 
 .card {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
 }
 
@@ -65,6 +65,7 @@
 .foot {
   display: flex;
   flex-wrap: wrap;
+  margin-top: auto;
   align-items: center;
   justify-content: space-between;
   gap: 8px;

@@ -49,6 +49,7 @@
 
 .content {
   display: grid;
+  align-content: start;
   gap: 14px;
   flex: 1;
   padding: 8px 22px 20px;

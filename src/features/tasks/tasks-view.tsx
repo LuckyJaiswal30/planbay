@@ -10,6 +10,7 @@ import { usePanels, useOpenFromUrl } from "@/features/panels/panels";
 import { useWorkspace } from "@/features/workspace/store";
 import { today } from "@/lib/dates";
 import { download, toCsv } from "@/lib/download";
+import { counted } from "@/lib/names";
 import { byId, doneOn, isOverdue, taskKey } from "@/lib/workspace/queries";
 import { PRIORITY, TASK_STATUS } from "@/lib/workspace/types";
 import { Board } from "./board";
@@ -53,7 +54,7 @@ export function TasksView() {
       doneOn(t),
     ]);
     download(`shipdeck-tasks-${today()}.csv`, toCsv([["Key", "Title", "Project", "Status", "Priority", "Due", "Estimate (min)", "Labels", "Done"], ...rows]), "text/csv");
-    notify(`Exported ${visible.length} tasks`);
+    notify(`Exported ${counted(visible.length, "task")}`);
   };
 
   return (

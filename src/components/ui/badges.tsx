@@ -2,9 +2,10 @@ import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import styles from "./badges.module.css";
 
-export function Chip({ pressed, onClick, count, children }: { pressed?: boolean; onClick?: () => void; count?: number; children: ReactNode }) {
+/** A filter pill. `toggle` is for show/hide sets, where most chips are on: on reads as normal and off fades out. */
+export function Chip({ pressed, toggle, onClick, count, children }: { pressed?: boolean; toggle?: boolean; onClick?: () => void; count?: number; children: ReactNode }) {
   return (
-    <button type="button" className={styles.chip} aria-pressed={pressed} onClick={onClick}>
+    <button type="button" className={styles.chip} data-toggle={toggle || undefined} aria-pressed={pressed} onClick={onClick}>
       {children}
       {count !== undefined && <em>{count}</em>}
     </button>

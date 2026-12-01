@@ -18,3 +18,9 @@ export function initials(fullName: string, email: string) {
   const letters = picked.length ? picked.map((p) => graphemes(p)[0]).join("") : (graphemes(email)[0] ?? "?");
   return letters.toLocaleUpperCase();
 }
+
+/** "1 task", "3 tasks": a count with the word that fits it. */
+export const counted = (count: number, one: string, many = `${one}s`) => `${count} ${count === 1 ? one : many}`;
+
+/** Lowercases only the first letter, so a label like "Tomorrow" reads mid-sentence while "8 Dec" keeps its month. */
+export const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);

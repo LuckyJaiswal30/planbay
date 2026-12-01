@@ -77,6 +77,14 @@
   width: min(400px, 100%);
 }
 
+.settingsForm {
+  width: 100%;
+}
+
+.settingsForm > button {
+  justify-self: end;
+}
+
 .form h1 {
   font-size: 28px;
   font-weight: 600;
@@ -103,15 +111,14 @@
 }
 
 .strength {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  gap: 6px;
 }
 
 .bars {
   display: grid;
-  grid-template-columns: repeat(4, 22px);
-  gap: 3px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
 }
 
 .bars i {
@@ -150,6 +157,7 @@
 @media (max-width: 860px) {
   .shell {
     grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
   }
 
   .aside {
@@ -223,7 +231,7 @@
   width: min(300px, 80%);
   padding: 16px 18px;
   border-radius: 18px;
-  background: rgb(255 255 255 / 0.12);
+  background: color-mix(in srgb, var(--inverse) 72%, transparent);
   backdrop-filter: blur(18px);
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.16),

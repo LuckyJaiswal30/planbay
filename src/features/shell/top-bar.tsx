@@ -35,7 +35,10 @@ export function TopBar({ onMenu }: { onMenu: () => void }) {
         <button type="button" className={`${styles.search} ${styles.desktopOnly}`} onClick={() => open({ type: "search" })}>
           <Icon name="search" size={17} />
           Search
-          <Kbd>⌘K</Kbd>
+          <span className={styles.keys} aria-hidden="true">
+            <Kbd>⌘</Kbd>
+            <Kbd>K</Kbd>
+          </span>
         </button>
         <ThemeToggle />
         <Notifications />

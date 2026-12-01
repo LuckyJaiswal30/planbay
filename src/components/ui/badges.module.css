@@ -23,6 +23,22 @@
   box-shadow: none;
 }
 
+.chip[data-toggle][aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+.chip[data-toggle][aria-pressed="false"] {
+  background: transparent;
+  color: var(--faint);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.chip[data-toggle][aria-pressed="false"] > :is(svg, i) {
+  opacity: 0.5;
+}
+
 .chip em {
   min-width: 18px;
   padding: 0 5px;
@@ -92,6 +108,9 @@
   height: 22px;
   padding: 0 6px;
   border-radius: 6px;
+  font-family: var(--font-text);
+  font-weight: 500;
+  line-height: 1;
   background: var(--surface);
   box-shadow:
     inset 0 0 0 1px var(--line),

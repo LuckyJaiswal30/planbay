@@ -5,6 +5,7 @@
 }
 
 html {
+  accent-color: var(--ink);
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 96px;
 }

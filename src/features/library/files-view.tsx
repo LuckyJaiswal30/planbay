@@ -12,6 +12,7 @@ import { useWorkspace } from "@/features/workspace/store";
 import { timeAgo } from "@/lib/dates";
 import { formatBytes } from "@/lib/download";
 import { KIND_ICON, KIND_NAME, kindOf, opensInBrowser, storedType, type FileKind } from "@/lib/files";
+import { counted } from "@/lib/names";
 import { createClient } from "@/lib/supabase/browser";
 import { decryptFile, encryptFile } from "@/lib/vault";
 import type { FileItem } from "@/lib/workspace/types";
@@ -42,7 +43,8 @@ export function FilesView() {
     if (!list.length) return;
     if (sealing && !vaultKey) return notify("Unlock your vault in Settings, or turn off encryption for this upload.", { tone: "error" });
     const tooBig = list.filter((f) => f.size > MAX_BYTES);
-    if (tooBig.length) notify(`${tooBig.map((f) => f.name).join(", ")} ${tooBig.length === 1 ? "is" : "are"} over 50 MB and wasn't uploaded.`, { tone: "error" });
+    if (tooBig.length)
+      notify(`${tooBig.map((f) => f.name).join(", ")} ${tooBig.length === 1 ? "is over 50 MB and wasn't" : "are over 50 MB and weren't"} uploaded.`, { tone: "error" });
     const previous = replacing.current;
     replacing.current = null;
 
@@ -132,7 +134,7 @@ export function FilesView() {
 
   return (
     <>
-      <PageHeader title="Library" sub={`${ws.files.length} files, ${formatBytes(total)} in your private storage folder.`}>
+      <PageHeader title="Library" sub={`${counted(ws.files.length, "file")}, ${formatBytes(total)} in your private storage folder.`}>
         <Button variant="primary" icon="upload" onClick={() => picker.current?.click()}>
           Upload
         </Button>
@@ -172,19 +174,20 @@ export function FilesView() {
       </div>
       {busy.length > 0 && <Note>Uploading {busy.join(", ")}…</Note>}
 
+      <Toolbar>
+        <SearchField value={query} onChange={setQuery} label="Find a file" placeholder="Find a file" />
+        <Chip pressed={kind === "all"} onClick={() => setKind("all")}>
+          All
+        </Chip>
+        {(Object.keys(KIND_NAME) as FileKind[]).map((k) => (
+          <Chip key={k} pressed={kind === k} onClick={() => setKind(k)}>
+            {KIND_NAME[k]}
+          </Chip>
+        ))}
+      </Toolbar>
+
       <div className={styles.files}>
         <div>
-          <Toolbar>
-            <SearchField value={query} onChange={setQuery} label="Find a file" placeholder="Find a file" />
-            <Chip pressed={kind === "all"} onClick={() => setKind("all")}>
-              All
-            </Chip>
-            {(Object.keys(KIND_NAME) as FileKind[]).map((k) => (
-              <Chip key={k} pressed={kind === k} onClick={() => setKind(k)}>
-                {KIND_NAME[k]}
-              </Chip>
-            ))}
-          </Toolbar>
           <Card>
             {list.length === 0 ? (
               <Empty icon="upload" title={ws.files.length ? "No files match" : "No files yet"}>
@@ -277,7 +280,7 @@ export function FilesView() {
             <>
               <div className={styles.storage} aria-hidden="true">
                 {byKind.map((x, i) => (
-                  <i key={x.kind} style={{ width: `${(x.size / total) * 100}%`, opacity: 1 - i * 0.18 }} />
+                  <i key={x.kind} style={{ width: `max(3px, ${(x.size / ws.profile.storage_quota) * 100}%)`, opacity: 1 - i * 0.18 }} />
                 ))}
               </div>
               <ul className={styles.storageList}>

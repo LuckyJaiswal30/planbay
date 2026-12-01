@@ -55,7 +55,7 @@ export function GithubCard() {
     });
 
   const field = (value: string, what: string) => (
-    <span className={styles.row}>
+    <span className={styles.copyField}>
       <code>{value}</code>
       <Button size="sm" icon="copy" onClick={() => copy(value, what)}>
         Copy
@@ -71,7 +71,7 @@ export function GithubCard() {
         on the default branch that says &quot;fixes API-12&quot;, marks it Done. Tasks only ever move forward.
       </Note>
       {fresh ? (
-        <div className={styles.form}>
+        <div className={`${styles.form} ${styles.setup}`}>
           <Note>
             In your repository, open <b>Settings → Webhooks → Add webhook</b> and fill it in like this. The secret is shown only now.
           </Note>

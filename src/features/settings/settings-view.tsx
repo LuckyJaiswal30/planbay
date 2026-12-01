@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { ViewTransition } from "react";
+import { useEffect, useRef, ViewTransition } from "react";
 import { PageHeader } from "@/components/ui/card";
 import { Icon, type IconName } from "@/components/ui/icon";
 import { AutomationTab } from "./automation-tab";
@@ -24,11 +24,17 @@ export function SettingsView() {
   const router = useRouter();
   const path = usePathname();
   const current = TABS.find((t) => t.id === params.get("tab")) ?? TABS[0];
+  const nav = useRef<HTMLElement>(null);
+
+  // On a phone the tab row scrolls sideways, so bring the open tab into view.
+  useEffect(() => {
+    nav.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [current.id]);
 
   return (
     <>
       <PageHeader title="Settings" sub="Your profile, how the workspace runs, your data and your account's security." />
-      <nav className={styles.tabs} aria-label="Settings">
+      <nav ref={nav} className={styles.tabs} aria-label="Settings">
         {TABS.map((t) => (
           <button
             key={t.id}

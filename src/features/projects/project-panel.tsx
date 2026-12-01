@@ -8,8 +8,11 @@ import { MiniList, Note, Row, SectionLabel, Tiles } from "@/components/ui/layout
 import { Sheet } from "@/components/ui/sheet";
 import { Missing, usePanels } from "@/features/panels/panels";
 import { useEditable } from "@/features/panels/use-editable";
+import { useNow } from "@/features/planner/use-now";
+import { withCode } from "@/features/tasks/text";
 import { useWorkspace } from "@/features/workspace/store";
-import { dueLabel, formatDate, formatHours, formatTime, today } from "@/lib/dates";
+import { dueLabel, formatDate, formatHours, formatTime, relativeDay } from "@/lib/dates";
+import { lowerFirst } from "@/lib/names";
 import { KEY_PATTERN, newProject, projectStats, suggestKey } from "@/lib/workspace/projects";
 import { PROJECT_STATUS, STAGES, TASK_STATUS, type Project, type ProjectStatus } from "@/lib/workspace/types";
 import styles from "./projects.module.css";
@@ -19,6 +22,7 @@ const PROJECT_COLUMNS = ["tasks", "blocks", "events", "notes", "links", "files"]
 export function ProjectPanel({ id, draft, onClose }: { id?: string; draft?: Partial<Project>; onClose: () => void }) {
   const { ws, update } = useWorkspace();
   const { open } = usePanels();
+  const now = useNow();
   const { value: p, set, isNew, missing } = useEditable("projects", id, () => newProject(ws, draft));
 
   if (missing)
@@ -35,7 +39,7 @@ export function ProjectPanel({ id, draft, onClose }: { id?: string; draft?: Part
   const suggested = taskPct === null ? null : Math.round(taskPct / 5) * 5;
   const openTasks = ws.tasks.filter((t) => t.project_id === p.id && t.status !== "done").slice(0, 8);
   const upcoming = ws.blocks
-    .filter((b) => b.project_id === p.id && b.date >= today() && b.status !== "done")
+    .filter((b) => b.project_id === p.id && b.status !== "done" && (b.date > now.date || (b.date === now.date && b.start_min + b.dur_min > now.minute)))
     .sort((a, b) => a.date.localeCompare(b.date) || a.start_min - b.start_min)
     .slice(0, 4);
 
@@ -252,7 +256,7 @@ export function ProjectPanel({ id, draft, onClose }: { id?: string; draft?: Part
             items={openTasks.map((t) => ({
               id: t.id,
               start: `${p.key}-${t.number}`,
-              title: t.title,
+              title: withCode(t.title),
               end: <Tag>{TASK_STATUS[t.status]}</Tag>,
               onClick: () => open({ type: "task", id: t.id }),
             }))}
@@ -263,14 +267,14 @@ export function ProjectPanel({ id, draft, onClose }: { id?: string; draft?: Part
             items={upcoming.map((b) => ({
               id: b.id,
               start: formatDate(b.date, { weekday: "short", day: "numeric" }),
-              title: b.title,
+              title: withCode(b.title),
               end: formatTime(b.start_min),
               onClick: () => open({ type: "block", id: b.id }),
             }))}
           />
           {p.due && (
             <Note>
-              Target {formatDate(p.due, { day: "numeric", month: "long" })} ({dueLabel(p.due).toLowerCase()})
+              Target {formatDate(p.due, { day: "numeric", month: "long" })}, {lowerFirst(p.due < now.date ? dueLabel(p.due) : relativeDay(p.due))}
             </Note>
           )}
           <Meter value={stats.done} max={Math.max(1, stats.total)} label={`${stats.done} of ${stats.total} tasks done`} />

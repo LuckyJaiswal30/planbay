@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { rollOver, staleBlocks } from "./rollover";
+import { nextFreeSlot, rollOver, staleBlocks } from "./rollover";
 import type { Block, Workspace } from "./types";
 
 const block = (id: string, date: string, start_min: number, dur_min: number, fields: Partial<Block> = {}) =>
@@ -34,5 +34,14 @@ describe("rollover", () => {
     const { moved, left } = rollOver(stale, stale, { today: "2026-12-04", now: 1070, ...day });
     expect(moved[0].date).toBe("2026-12-07");
     expect(left.map((b) => b.id)).toEqual(["huge"]);
+  });
+
+  it("suggests the first free time from now for a new block", () => {
+    const blocks = [block("busy", "2026-12-01", 600, 120), block("skipped", "2026-12-01", 720, 60, { status: "skipped" })];
+    const bounds = { today: "2026-12-01", now: 590, ...day };
+    expect(nextFreeSlot(blocks, 60, "2026-12-01", bounds)).toEqual({ date: "2026-12-01", start_min: 720 });
+    expect(nextFreeSlot(blocks, 60, "2026-11-30", bounds)).toEqual({ date: "2026-12-01", start_min: 720 });
+    expect(nextFreeSlot(blocks, 60, "2026-12-03", bounds)).toEqual({ date: "2026-12-03", start_min: 480 });
+    expect(nextFreeSlot(blocks, 60, "2026-12-01", { ...bounds, now: 1050 })).toEqual({ date: "2026-12-02", start_min: 480 });
   });
 });
