@@ -28,7 +28,7 @@ export async function loadWorkspace(range: DateRange): Promise<Workspace> {
     profileRow = created.data;
   }
 
-  const workspace: Record<string, unknown> = { profile: without(profileRow, ["created_at", "updated_at"]) };
+  const workspace: Record<string, unknown> = { profile: without(profileRow, ["created_at", "updated_at", "backed_up_at"]) };
   results.forEach((result, i) => {
     if (result.error) throw new Error(result.error.message);
     workspace[COLLECTIONS[i]] = (result.data ?? []).map((row) => without(row, ["user_id"]));
