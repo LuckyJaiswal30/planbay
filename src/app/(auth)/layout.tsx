@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandMark } from "@/components/ui/brand-mark";
 import { AuthArt } from "@/features/auth/auth-art";
 import styles from "@/features/auth/auth.module.css";
+
+export const metadata: Metadata = { robots: { index: false, follow: true } };
 
 export default function AuthLayout({ children }: LayoutProps<"/">) {
   return (

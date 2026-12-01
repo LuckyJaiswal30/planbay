@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { connection } from "next/server";
 import { Suspense } from "react";
 import { BrowserOnly, Shell, ShellSkeleton } from "@/features/shell/shell";
@@ -5,6 +6,9 @@ import { WorkspaceProvider } from "@/features/workspace/store";
 import { addDays, today } from "@/lib/dates";
 import { requireMember } from "@/server/session";
 import { loadWorkspace } from "@/server/workspace";
+
+/** Workspaces are private, so search engines are asked not to index them. */
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default function AppLayout({ children }: LayoutProps<"/">) {
   return (
