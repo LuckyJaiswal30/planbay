@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Planbay: plan the week, ship the work";
+export const alt = "Planbay: free weekly planner for tasks, projects and focus";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
         <div style={{ fontSize: 88, fontWeight: 800, letterSpacing: -4, lineHeight: 1 }}>Plan the week. Ship the work.</div>
-        <div style={{ fontSize: 32, color: "#a1a1a6" }}>A free workspace for developers.</div>
+        <div style={{ fontSize: 32, color: "#a1a1a6" }}>Free weekly planner, tasks and projects in one place.</div>
       </div>
       <div style={{ display: "flex", gap: 14 }}>
         {chips.map((c) => (

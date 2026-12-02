@@ -10,14 +10,40 @@ import { LandingMotion } from "@/features/landing/landing-motion";
 import styles from "@/features/landing/landing.module.css";
 import { NavBar } from "@/features/landing/nav-bar";
 import { FeatureTiles } from "@/features/landing/tiles";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, siteUrl } from "@/lib/site";
 import { themeScript } from "@/lib/theme";
 import { serverEnv } from "@/server/env";
 
 export const metadata: Metadata = {
-  title: { absolute: "Planbay: plan the week, ship the work" },
-  description: "Planbay is a free workspace for developers: focus blocks that make room, tasks that GitHub moves for you, notes, files and an honest weekly report.",
+  title: { absolute: SITE_TITLE },
+  description: SITE_DESCRIPTION,
   alternates: { canonical: "/" },
 };
+
+/** What search engines read about the site: the app itself, the website, and the FAQ shown on the page. */
+function structuredData() {
+  const url = `${siteUrl()}/`;
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": `${url}#website`, url, name: SITE_NAME, description: SITE_DESCRIPTION, inLanguage: "en" },
+      {
+        "@type": "WebApplication",
+        "@id": `${url}#app`,
+        name: SITE_NAME,
+        alternateName: SITE_TITLE,
+        url,
+        description: SITE_DESCRIPTION,
+        applicationCategory: "ProductivityApplication",
+        operatingSystem: "Any, in a web browser",
+        isAccessibleForFree: true,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+        featureList: ["Weekly planner with focus blocks", "Tasks and projects", "Calendar", "Notes, links and encrypted files", "Weekly reports", "GitHub automation"],
+      },
+      { "@type": "FAQPage", mainEntity: FAQ.map(([name, text]) => ({ "@type": "Question", name, acceptedAnswer: { "@type": "Answer", text } })) },
+    ],
+  };
+}
 
 /** The public landing page, shown at / to visitors who aren't signed in. It always follows the device's light or dark setting. */
 export default async function LandingPage() {
@@ -26,6 +52,7 @@ export default async function LandingPage() {
   return (
     <div className={styles.landing}>
       <script nonce={nonce} dangerouslySetInnerHTML={{ __html: themeScript(true) }} />
+      <script type="application/ld+json" nonce={nonce} dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()).replace(/</g, "\\u003c") }} />
       <LandingMotion />
       <NavBar />
       <main>

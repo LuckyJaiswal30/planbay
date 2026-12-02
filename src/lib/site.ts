@@ -2,4 +2,6 @@
 export const siteUrl = () => (process.env.SITE_URL ?? "http://localhost:3000").replace(/\/$/, "");
 
 export const SITE_NAME = "Planbay";
-export const SITE_DESCRIPTION = "A free workspace for developers: focus blocks that make room, tasks that GitHub moves for you, notes, files and an honest weekly report.";
+export const SITE_TITLE = "Planbay: free weekly planner for tasks, projects and focus";
+export const SITE_DESCRIPTION =
+  "Plan your week, run projects and tasks, protect focus time and keep notes and files in one free, private workspace, for developers and anyone with a busy week.";

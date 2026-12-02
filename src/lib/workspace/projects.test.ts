@@ -6,7 +6,7 @@ import type { Block } from "./types";
 describe("project keys", () => {
   it("uses initials for several words and the start of one word", () => {
     expect(suggestKey("Command Gate", [])).toBe("CG");
-    expect(suggestKey("Planbay", [])).toBe("SHIP");
+    expect(suggestKey("Planbay", [])).toBe("PLAN");
   });
 
   it("adds a number when the key is taken", () => {
