@@ -30,7 +30,10 @@ export function Hero() {
       </div>
       <div className={styles.copy}>
         <h1 id="hero-title">Plan the week. Ship the work.</h1>
-        <p>Planbay is a free workspace for developers and anyone with a busy week. Your tasks, meetings and pull requests become one plan that keeps itself up to date as the week happens.</p>
+        <p>
+          Planbay is a free workspace for developers and anyone with a busy week. Your tasks, meetings and pull requests become one plan that keeps itself up to date as the week
+          happens.
+        </p>
         <div className={styles.actions}>
           <Link href="/signup" className={buttonClass({ variant: "primary", size: "lg" })}>
             Get started free

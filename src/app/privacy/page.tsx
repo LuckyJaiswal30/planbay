@@ -13,8 +13,8 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy policy">
       <p>
-        Planbay is a free workspace for planning your week, tracking projects and tasks, and keeping notes, links and files. This policy explains what we collect, why, and what
-        you can do about it. We don&apos;t sell your data, show ads or use your workspace to train anything.
+        Planbay is a free workspace for planning your week, tracking projects and tasks, and keeping notes, links and files. This policy explains what we collect, why, and what you
+        can do about it. We don&apos;t sell your data, show ads or use your workspace to train anything.
       </p>
 
       <h2>What we collect</h2>

@@ -35,8 +35,8 @@ export default function TermsPage() {
 
       <h2>Fair use</h2>
       <p>
-        Don&apos;t use Planbay to break the law, store malware or illegal content, harass anyone, attack or overload the service, get around its limits or security, or access
-        other people&apos;s accounts. Each account has a storage limit, currently 500 MB of files.
+        Don&apos;t use Planbay to break the law, store malware or illegal content, harass anyone, attack or overload the service, get around its limits or security, or access other
+        people&apos;s accounts. Each account has a storage limit, currently 500 MB of files.
       </p>
 
       <h2>Ending things</h2>
