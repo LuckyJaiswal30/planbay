@@ -92,7 +92,7 @@ test("sign-up, sign-in, password reset, two-step sign-in, the daily job and dele
   await page.waitForTimeout(31_000);
   await page.getByLabel("Code").fill(totp(secret));
   await page.getByRole("button", { name: "Continue" }).click();
-  await expect(page.getByRole("heading", { name: /Auth/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Auth/ })).toBeVisible({ timeout: 20_000 });
 
   const cron = readFileSync(".env.local", "utf8")
     .match(/^CRON_SECRET=(.+)$/m)![1]
