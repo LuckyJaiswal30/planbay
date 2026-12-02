@@ -148,3 +148,7 @@ e2e/                   Playwright tests
 ## Credits
 
 Built by Lucky Jaiswal, with Claude (Anthropic) as a pair programmer through Claude Code.
+
+## License
+
+All rights reserved. The code is public to read, but it may not be used, copied, modified or hosted without written permission. See [LICENSE](LICENSE).
