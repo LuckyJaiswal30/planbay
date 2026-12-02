@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/server";
+import { needsSecondStep } from "@/lib/two-step";
 import { COLLECTIONS } from "@/lib/workspace/types";
 import { getSession } from "@/server/session";
 import { purgeUserStorage } from "@/server/storage";
@@ -36,6 +37,8 @@ export async function eraseWorkspace(): Promise<AccountResult> {
 export async function deleteAccount(confirmEmail: string): Promise<AccountResult> {
   const { supabase, claims } = await getSession();
   if (!claims) return { ok: false, error: "You are signed out." };
+  // The admin client below skips row level security, so the two-step check those policies enforce is repeated here.
+  if (needsSecondStep(claims)) return { ok: false, error: "Finish two-step sign-in before deleting your account.", reauth: true };
   const email = typeof claims.email === "string" ? claims.email : "";
   if (!email || confirmEmail.trim().toLowerCase() !== email.toLowerCase()) return { ok: false, error: "Type your email address exactly to confirm." };
 

@@ -41,7 +41,10 @@ export async function handleRequest(request: NextRequest) {
   const { data } = await supabase.auth.getClaims();
   const claims = data?.claims;
   const visitor: Visitor = !claims ? "guest" : needsSecondStep(claims) ? "unverified" : "member";
-  const decision = decide(request.nextUrl.pathname, visitor, request.nextUrl.searchParams.get("next"));
+  // Route rules are for page visits. Server actions post back to the page they were called from and check the
+  // session themselves; redirecting one (say, the event logged right after the two-step check) breaks it.
+  const visit = request.method === "GET" || request.method === "HEAD";
+  const decision = visit ? decide(request.nextUrl.pathname, visitor, request.nextUrl.searchParams.get("next")) : ({ type: "next" } as const);
 
   if (decision.type === "rewrite") {
     const rewritten = NextResponse.rewrite(new URL(decision.to, request.url), { request: { headers: forwardedHeaders() } });
